@@ -87,6 +87,18 @@
    "seat": 0.454,
    "source": "m_sit_chair_idle_neutral_01 135+240 close 3.8deg foot 2mm + arm/head m_cell_phone_textmessage 205+210 close 2.4deg foot 0mm"
   },
+  "jog_m": {
+   "seconds": 0.767,
+   "loop": true,
+   "speed": 2.411,
+   "source": "m_run_slow_01"
+  },
+  "run_m": {
+   "seconds": 0.767,
+   "loop": true,
+   "speed": 3.075,
+   "source": "m_run_neutral"
+  },
   "turn_left_m": {
    "seconds": 2.333,
    "loop": false,
@@ -186,6 +198,18 @@
    "loop": true,
    "seat": 0.473,
    "source": "f_sit_chair_idle_relaxed_01 215+240 close 9.6deg foot 4mm + arm/head f_cell_phone_textmessage 235+270 close 2.0deg foot 0mm"
+  },
+  "jog_f": {
+   "seconds": 0.833,
+   "loop": true,
+   "speed": 2.269,
+   "source": "f_run_slow_01"
+  },
+  "run_f": {
+   "seconds": 0.833,
+   "loop": true,
+   "speed": 3.157,
+   "source": "f_run_neutral"
   },
   "turn_left_f": {
    "seconds": 2.333,
