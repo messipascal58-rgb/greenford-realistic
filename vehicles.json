@@ -1,0 +1,2088 @@
+{
+ "units": "metres, kg, m/s (top_speed), seconds (accel_0_60 = 0 to 60 mph), degrees (steer_lock, door_open_deg), radians elsewhere",
+ "axes": "y up, front -X, driver side (right) -Z, origin on the ground at the centre",
+ "textures": [
+  "atlas_c.jpg",
+  "atlas_m.jpg"
+ ],
+ "lamps": "[x, y, z, width, height, facing (-1 front, 1 rear)]",
+ "vehicles": {
+  "bus": {
+   "file": "bus.glb",
+   "length": 10.6,
+   "width": 2.52,
+   "width_mirrors": 4.348,
+   "height": 3.08,
+   "lamps": {
+    "head": [
+     [
+      -5.315,
+      0.627,
+      0.934,
+      0.185,
+      0.148,
+      -1.0
+     ],
+     [
+      -5.315,
+      0.626,
+      -0.934,
+      0.183,
+      0.15,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      5.322,
+      0.617,
+      0.74,
+      0.082,
+      0.293,
+      1.0
+     ],
+     [
+      5.322,
+      0.668,
+      -0.83,
+      0.082,
+      0.277,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -5.288,
+      0.536,
+      0.62,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      5.32,
+      1.472,
+      0.715,
+      0.194,
+      2.576,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -5.286,
+      0.536,
+      -0.62,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      5.32,
+      1.483,
+      -0.79,
+      0.284,
+      2.553,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 29217,
+     "draw_calls": 10
+    },
+    "lod1": {
+     "triangles": 5122,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 829,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 1263636,
+   "nodes": {
+    "joints": [
+     "body",
+     "steer",
+     "hub_fl",
+     "hub_fr",
+     "wheel_fl",
+     "wheel_fr",
+     "wheel_rl",
+     "wheel_rr"
+    ]
+   },
+   "name": "Double-decker bus",
+   "type": "bus",
+   "default_colour": "busred",
+   "wheelbase": 5.836,
+   "track": 2.06,
+   "wheel_radius": 0.475,
+   "front_axle_x": -2.864,
+   "rear_axle_x": 2.972,
+   "driver_eye": [
+    -3.92,
+    1.92,
+    -0.62
+   ],
+   "seat": [
+    -4.0,
+    1.22,
+    -0.62
+   ],
+   "steering_wheel": [
+    -4.42,
+    1.53,
+    -0.62
+   ],
+   "stand_to_enter": [
+    -4.6,
+    0,
+    1.85
+   ],
+   "enter_side": "left (front passenger door)",
+   "mass": 12400,
+   "top_speed": 22,
+   "accel_0_60": 35,
+   "steer_lock": 48,
+   "turning_circle": 19.6,
+   "suspension": 0.8,
+   "sound": "bus",
+   "credit": "London Bus 3D by Vasyl Pavlyuchok, CC BY 4.0, modified"
+  },
+  "bus_single": {
+   "file": "bus_single.glb",
+   "length": 10.8,
+   "width": 2.5,
+   "width_mirrors": 3.1,
+   "height": 3.01,
+   "lamps": {
+    "head": [
+     [
+      -5.389,
+      0.617,
+      0.895,
+      0.342,
+      0.096,
+      -1.0
+     ],
+     [
+      -5.389,
+      0.617,
+      -0.895,
+      0.342,
+      0.096,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      5.438,
+      1.467,
+      1.006,
+      0.345,
+      1.352,
+      1.0
+     ],
+     [
+      5.438,
+      1.467,
+      -1.006,
+      0.345,
+      1.352,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -5.475,
+      1.069,
+      1.214,
+      0.459,
+      1.01,
+      -1.0
+     ],
+     [
+      5.438,
+      0.95,
+      1.05,
+      0.13,
+      0.096,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -5.475,
+      1.069,
+      -1.214,
+      0.459,
+      1.01,
+      -1.0
+     ],
+     [
+      5.438,
+      0.95,
+      -1.05,
+      0.13,
+      0.096,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 18080,
+     "draw_calls": 10
+    },
+    "lod1": {
+     "triangles": 1922,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 404,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 577220,
+   "nodes": {
+    "joints": [
+     "body",
+     "steer",
+     "hub_fl",
+     "hub_fr",
+     "wheel_fl",
+     "wheel_fr",
+     "wheel_rl",
+     "wheel_rr"
+    ]
+   },
+   "name": "Single-decker bus",
+   "type": "bus",
+   "default_colour": "busred",
+   "wheelbase": 5.13,
+   "track": 2.08,
+   "wheel_radius": 0.475,
+   "front_axle_x": -2.78,
+   "rear_axle_x": 2.35,
+   "driver_eye": [
+    -3.98,
+    1.72,
+    -0.62
+   ],
+   "seat": [
+    -4.06,
+    1.04,
+    -0.62
+   ],
+   "steering_wheel": [
+    -4.48,
+    1.19,
+    -0.62
+   ],
+   "stand_to_enter": [
+    -4.38,
+    0,
+    1.85
+   ],
+   "enter_side": "left (front passenger door)",
+   "exit_position": [
+    -4.38,
+    0,
+    1.9
+   ],
+   "mass": 9800,
+   "top_speed": 22,
+   "accel_0_60": 32,
+   "steer_lock": 48,
+   "turning_circle": 20.4,
+   "suspension": 0.75,
+   "sound": "bus"
+  },
+  "car_city": {
+   "file": "car_city.glb",
+   "type": "car",
+   "length": 3.54,
+   "width": 1.6732,
+   "width_mirrors": 1.539,
+   "height": 2.023,
+   "wheelbase": 2.31,
+   "track": 1.47,
+   "wheel_radius": 0.3,
+   "front_axle_x": -1.14,
+   "rear_axle_x": 1.17,
+   "driver_eye": [
+    0.115,
+    1.23,
+    -0.34
+   ],
+   "seat": [
+    0.04,
+    0.595,
+    -0.34
+   ],
+   "steering_wheel": [
+    -0.185,
+    0.92,
+    -0.34
+   ],
+   "driver_door": "door_fr",
+   "door_hinge": [
+    -0.615,
+    0.6,
+    -0.762
+   ],
+   "door_open_deg": 62,
+   "door_position": [
+    -0.27,
+    0.823,
+    -0.837
+   ],
+   "stand_to_enter": [
+    0.13,
+    0.0,
+    -1.387
+   ],
+   "exit_position": [
+    0.13,
+    0.0,
+    -1.487
+   ],
+   "lamps": {
+    "head": [
+     [
+      -1.645,
+      0.714,
+      0.638,
+      0.184,
+      0.1,
+      -1.0
+     ],
+     [
+      -1.645,
+      0.714,
+      -0.638,
+      0.184,
+      0.1,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      1.674,
+      0.871,
+      0.79,
+      0.168,
+      0.138,
+      1.0
+     ],
+     [
+      1.674,
+      0.871,
+      -0.79,
+      0.168,
+      0.138,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -1.416,
+      0.715,
+      0.785,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      1.527,
+      0.918,
+      0.79,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -1.416,
+      0.715,
+      -0.785,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      1.527,
+      0.918,
+      -0.79,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 28286,
+     "draw_calls": 10
+    },
+    "lod1": {
+     "triangles": 4978,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 934,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 1114124,
+   "nodes": {
+    "joints": [
+     "body",
+     "door_fl",
+     "door_fr",
+     "steer",
+     "hub_fl",
+     "hub_fr",
+     "wheel_fl",
+     "wheel_fr",
+     "wheel_rl",
+     "wheel_rr"
+    ]
+   },
+   "name": "Small city car",
+   "mass": 1080,
+   "top_speed": 38,
+   "accel_0_60": 12.4,
+   "steer_lock": 39,
+   "turning_circle": 9.2,
+   "suspension": 0.5,
+   "sound": "electric"
+  },
+  "car_estate": {
+   "file": "car_estate.glb",
+   "type": "car",
+   "length": 4.72,
+   "width": 1.83,
+   "width_mirrors": 1.467,
+   "height": 2.149,
+   "wheelbase": 2.82,
+   "track": 1.59,
+   "wheel_radius": 0.33,
+   "front_axle_x": -1.42,
+   "rear_axle_x": 1.4,
+   "driver_eye": [
+    0.095,
+    1.17,
+    -0.38
+   ],
+   "seat": [
+    0.02,
+    0.535,
+    -0.38
+   ],
+   "steering_wheel": [
+    -0.265,
+    0.895,
+    -0.38
+   ],
+   "driver_door": "door_fr",
+   "door_hinge": [
+    -0.75,
+    0.6,
+    -0.84
+   ],
+   "door_open_deg": 62,
+   "door_position": [
+    -0.37,
+    0.805,
+    -0.915
+   ],
+   "stand_to_enter": [
+    0.14,
+    0.0,
+    -1.465
+   ],
+   "exit_position": [
+    0.14,
+    0.0,
+    -1.565
+   ],
+   "lamps": {
+    "head": [
+     [
+      -2.257,
+      0.732,
+      0.708,
+      0.29,
+      0.06,
+      -1.0
+     ],
+     [
+      -2.257,
+      0.732,
+      -0.708,
+      0.29,
+      0.06,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      2.261,
+      0.872,
+      0.835,
+      0.228,
+      0.146,
+      1.0
+     ],
+     [
+      2.261,
+      0.872,
+      -0.835,
+      0.228,
+      0.146,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -2.121,
+      0.689,
+      0.82,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      2.129,
+      0.918,
+      0.838,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -2.121,
+      0.689,
+      -0.82,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      2.129,
+      0.918,
+      -0.838,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 30478,
+     "draw_calls": 10
+    },
+    "lod1": {
+     "triangles": 5028,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 934,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 1228900,
+   "nodes": {
+    "joints": [
+     "body",
+     "door_fl",
+     "door_fr",
+     "steer",
+     "hub_fl",
+     "hub_fr",
+     "wheel_fl",
+     "wheel_fr",
+     "wheel_rl",
+     "wheel_rr"
+    ]
+   },
+   "name": "Estate car",
+   "mass": 1590,
+   "top_speed": 60,
+   "accel_0_60": 8.6,
+   "steer_lock": 36,
+   "turning_circle": 11.6,
+   "suspension": 0.45,
+   "sound": "diesel"
+  },
+  "car_hatch": {
+   "file": "car_hatch.glb",
+   "type": "car",
+   "length": 4.06,
+   "width": 1.78,
+   "width_mirrors": 1.476,
+   "height": 2.122,
+   "wheelbase": 2.55,
+   "track": 1.555,
+   "wheel_radius": 0.325,
+   "front_axle_x": -1.24,
+   "rear_axle_x": 1.31,
+   "driver_eye": [
+    0.075,
+    1.21,
+    -0.37
+   ],
+   "seat": [
+    0.0,
+    0.575,
+    -0.37
+   ],
+   "steering_wheel": [
+    -0.265,
+    0.915,
+    -0.37
+   ],
+   "driver_door": "door_fr",
+   "door_hinge": [
+    -0.705,
+    0.6,
+    -0.815
+   ],
+   "door_open_deg": 62,
+   "door_position": [
+    -0.325,
+    0.825,
+    -0.89
+   ],
+   "stand_to_enter": [
+    0.135,
+    0.0,
+    -1.44
+   ],
+   "exit_position": [
+    0.135,
+    0.0,
+    -1.54
+   ],
+   "lamps": {
+    "head": [
+     [
+      -1.95,
+      0.706,
+      0.691,
+      0.316,
+      0.062,
+      -1.0
+     ],
+     [
+      -1.95,
+      0.706,
+      -0.691,
+      0.316,
+      0.062,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      1.933,
+      0.871,
+      0.828,
+      0.22,
+      0.134,
+      1.0
+     ],
+     [
+      1.933,
+      0.871,
+      -0.828,
+      0.22,
+      0.134,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -1.787,
+      0.761,
+      0.805,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      1.797,
+      0.918,
+      0.834,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -1.787,
+      0.761,
+      -0.805,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      1.797,
+      0.918,
+      -0.834,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 29304,
+     "draw_calls": 10
+    },
+    "lod1": {
+     "triangles": 4988,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 934,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 1156080,
+   "nodes": {
+    "joints": [
+     "body",
+     "door_fl",
+     "door_fr",
+     "steer",
+     "hub_fl",
+     "hub_fr",
+     "wheel_fl",
+     "wheel_fr",
+     "wheel_rl",
+     "wheel_rr"
+    ]
+   },
+   "name": "Hatchback",
+   "mass": 1260,
+   "top_speed": 50,
+   "accel_0_60": 10.4,
+   "steer_lock": 36,
+   "turning_circle": 10.6,
+   "suspension": 0.5,
+   "sound": "petrol"
+  },
+  "car_saloon": {
+   "file": "car_saloon.glb",
+   "type": "car",
+   "length": 4.66,
+   "width": 1.83,
+   "width_mirrors": 1.476,
+   "height": 2.149,
+   "wheelbase": 2.82,
+   "track": 1.59,
+   "wheel_radius": 0.33,
+   "front_axle_x": -1.42,
+   "rear_axle_x": 1.4,
+   "driver_eye": [
+    0.095,
+    1.17,
+    -0.38
+   ],
+   "seat": [
+    0.02,
+    0.535,
+    -0.38
+   ],
+   "steering_wheel": [
+    -0.265,
+    0.895,
+    -0.38
+   ],
+   "driver_door": "door_fr",
+   "door_hinge": [
+    -0.75,
+    0.6,
+    -0.84
+   ],
+   "door_open_deg": 62,
+   "door_position": [
+    -0.37,
+    0.805,
+    -0.915
+   ],
+   "stand_to_enter": [
+    0.14,
+    0.0,
+    -1.465
+   ],
+   "exit_position": [
+    0.14,
+    0.0,
+    -1.565
+   ],
+   "lamps": {
+    "head": [
+     [
+      -2.227,
+      0.731,
+      0.711,
+      0.303,
+      0.06,
+      -1.0
+     ],
+     [
+      -2.227,
+      0.731,
+      -0.711,
+      0.303,
+      0.06,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      2.234,
+      0.862,
+      0.783,
+      0.299,
+      0.102,
+      1.0
+     ],
+     [
+      2.234,
+      0.862,
+      -0.783,
+      0.299,
+      0.102,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -2.097,
+      0.69,
+      0.823,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      2.08,
+      0.89,
+      0.857,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -2.097,
+      0.69,
+      -0.823,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      2.08,
+      0.89,
+      -0.857,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 30078,
+     "draw_calls": 10
+    },
+    "lod1": {
+     "triangles": 5028,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 934,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 1213060,
+   "nodes": {
+    "joints": [
+     "body",
+     "door_fl",
+     "door_fr",
+     "steer",
+     "hub_fl",
+     "hub_fr",
+     "wheel_fl",
+     "wheel_fr",
+     "wheel_rl",
+     "wheel_rr"
+    ]
+   },
+   "name": "Saloon",
+   "mass": 1520,
+   "top_speed": 62,
+   "accel_0_60": 7.9,
+   "steer_lock": 36,
+   "turning_circle": 11.6,
+   "suspension": 0.4,
+   "sound": "diesel"
+  },
+  "car_suv": {
+   "file": "car_suv.glb",
+   "type": "car",
+   "length": 4.44,
+   "width": 1.86,
+   "width_mirrors": 1.661,
+   "height": 2.198,
+   "wheelbase": 2.71,
+   "track": 1.6,
+   "wheel_radius": 0.36,
+   "front_axle_x": -1.35,
+   "rear_axle_x": 1.36,
+   "driver_eye": [
+    0.075,
+    1.33,
+    -0.39
+   ],
+   "seat": [
+    0.0,
+    0.695,
+    -0.39
+   ],
+   "steering_wheel": [
+    -0.265,
+    1.045,
+    -0.39
+   ],
+   "driver_door": "door_fr",
+   "door_hinge": [
+    -0.735,
+    0.6,
+    -0.855
+   ],
+   "door_open_deg": 62,
+   "door_position": [
+    -0.342,
+    0.97,
+    -0.93
+   ],
+   "stand_to_enter": [
+    0.15,
+    0.0,
+    -1.48
+   ],
+   "exit_position": [
+    0.15,
+    0.0,
+    -1.58
+   ],
+   "lamps": {
+    "head": [
+     [
+      -2.137,
+      0.846,
+      0.723,
+      0.345,
+      0.129,
+      -1.0
+     ],
+     [
+      -2.137,
+      0.846,
+      -0.723,
+      0.345,
+      0.129,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      2.143,
+      1.028,
+      0.817,
+      0.323,
+      0.074,
+      1.0
+     ],
+     [
+      2.143,
+      1.028,
+      -0.817,
+      0.323,
+      0.074,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -1.934,
+      0.914,
+      0.848,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      1.943,
+      1.064,
+      0.851,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -1.934,
+      0.914,
+      -0.848,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      1.943,
+      1.064,
+      -0.851,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 30742,
+     "draw_calls": 10
+    },
+    "lod1": {
+     "triangles": 5010,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 1032,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 1250608,
+   "nodes": {
+    "joints": [
+     "body",
+     "door_fl",
+     "door_fr",
+     "steer",
+     "hub_fl",
+     "hub_fr",
+     "wheel_fl",
+     "wheel_fr",
+     "wheel_rl",
+     "wheel_rr"
+    ]
+   },
+   "name": "SUV",
+   "mass": 1710,
+   "top_speed": 55,
+   "accel_0_60": 9.2,
+   "steer_lock": 36,
+   "turning_circle": 11.4,
+   "suspension": 0.65,
+   "sound": "electric"
+  },
+  "car_taxi": {
+   "file": "car_taxi.glb",
+   "type": "car",
+   "length": 4.58,
+   "width": 1.86,
+   "width_mirrors": 1.946,
+   "height": 2.211,
+   "wheelbase": 2.82,
+   "track": 1.6,
+   "wheel_radius": 0.335,
+   "front_axle_x": -1.42,
+   "rear_axle_x": 1.4,
+   "driver_eye": [
+    0.075,
+    1.27,
+    -0.4
+   ],
+   "seat": [
+    0.0,
+    0.635,
+    -0.4
+   ],
+   "steering_wheel": [
+    -0.265,
+    1.025,
+    -0.4
+   ],
+   "driver_door": "door_fr",
+   "door_hinge": [
+    -0.71,
+    0.6,
+    -0.855
+   ],
+   "door_open_deg": 62,
+   "door_position": [
+    -0.36,
+    0.96,
+    -0.93
+   ],
+   "stand_to_enter": [
+    0.12,
+    0.0,
+    -1.48
+   ],
+   "exit_position": [
+    0.12,
+    0.0,
+    -1.58
+   ],
+   "lamps": {
+    "head": [
+     [
+      -2.169,
+      0.775,
+      0.687,
+      0.158,
+      0.117,
+      -1.0
+     ],
+     [
+      -2.169,
+      0.775,
+      -0.687,
+      0.158,
+      0.117,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      2.165,
+      1.004,
+      0.839,
+      0.112,
+      0.27,
+      1.0
+     ],
+     [
+      2.165,
+      1.004,
+      -0.839,
+      0.112,
+      0.27,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -2.013,
+      0.773,
+      0.834,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      2.149,
+      0.981,
+      0.856,
+      0.097,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -2.013,
+      0.773,
+      -0.834,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      2.149,
+      0.981,
+      -0.856,
+      0.097,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 29910,
+     "draw_calls": 10
+    },
+    "lod1": {
+     "triangles": 5014,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 964,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 1193348,
+   "nodes": {
+    "joints": [
+     "body",
+     "door_fl",
+     "door_fr",
+     "steer",
+     "hub_fl",
+     "hub_fr",
+     "wheel_fl",
+     "wheel_fr",
+     "wheel_rl",
+     "wheel_rr"
+    ]
+   },
+   "name": "Taxi",
+   "default_colour": "carblack",
+   "mass": 2020,
+   "top_speed": 48,
+   "accel_0_60": 12.8,
+   "steer_lock": 58,
+   "turning_circle": 8.6,
+   "suspension": 0.6,
+   "sound": "electric"
+  },
+  "car_van": {
+   "file": "car_van.glb",
+   "type": "van",
+   "length": 5.28,
+   "width": 2.02,
+   "width_mirrors": 2.385,
+   "height": 2.475,
+   "wheelbase": 3.22,
+   "track": 1.74,
+   "wheel_radius": 0.345,
+   "front_axle_x": -1.66,
+   "rear_axle_x": 1.56,
+   "driver_eye": [
+    -0.705,
+    1.57,
+    -0.5
+   ],
+   "seat": [
+    -0.78,
+    0.935,
+    -0.5
+   ],
+   "steering_wheel": [
+    -0.9,
+    1.21,
+    -0.5
+   ],
+   "driver_door": "door_fr",
+   "door_hinge": [
+    -1.36,
+    0.6,
+    -0.935
+   ],
+   "door_open_deg": 62,
+   "door_position": [
+    -0.95,
+    1.086,
+    -1.01
+   ],
+   "stand_to_enter": [
+    -0.55,
+    0.0,
+    -1.56
+   ],
+   "exit_position": [
+    -0.55,
+    0.0,
+    -1.66
+   ],
+   "lamps": {
+    "head": [
+     [
+      -2.556,
+      0.846,
+      0.758,
+      0.255,
+      0.087,
+      -1.0
+     ],
+     [
+      -2.556,
+      0.846,
+      -0.758,
+      0.255,
+      0.087,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      2.604,
+      1.15,
+      0.861,
+      0.251,
+      0.333,
+      1.0
+     ],
+     [
+      2.604,
+      1.15,
+      -0.861,
+      0.251,
+      0.333,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -2.388,
+      0.937,
+      0.912,
+      0.08,
+      0.087,
+      -1.0
+     ],
+     [
+      2.595,
+      1.165,
+      0.855,
+      0.187,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -2.388,
+      0.937,
+      -0.912,
+      0.08,
+      0.087,
+      -1.0
+     ],
+     [
+      2.595,
+      1.165,
+      -0.855,
+      0.187,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 25776,
+     "draw_calls": 10
+    },
+    "lod1": {
+     "triangles": 5124,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 936,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 990248,
+   "nodes": {
+    "joints": [
+     "body",
+     "door_fl",
+     "door_fr",
+     "steer",
+     "hub_fl",
+     "hub_fr",
+     "wheel_fl",
+     "wheel_fr",
+     "wheel_rl",
+     "wheel_rr"
+    ]
+   },
+   "name": "Panel van",
+   "mass": 2100,
+   "top_speed": 45,
+   "accel_0_60": 13.5,
+   "steer_lock": 37,
+   "turning_circle": 12.4,
+   "suspension": 0.6,
+   "sound": "diesel"
+  },
+  "lorry_18t": {
+   "file": "lorry_18t.glb",
+   "length": 10.2,
+   "width": 2.5,
+   "width_mirrors": 3.915,
+   "height": 3.07,
+   "lamps": {
+    "head": [
+     [
+      -5.095,
+      0.732,
+      0.797,
+      0.418,
+      0.114,
+      -1.0
+     ],
+     [
+      -5.095,
+      0.732,
+      -0.797,
+      0.418,
+      0.114,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      5.112,
+      1.04,
+      1.045,
+      0.15,
+      0.08,
+      1.0
+     ],
+     [
+      5.112,
+      1.04,
+      -1.045,
+      0.15,
+      0.08,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -5.083,
+      1.155,
+      1.135,
+      0.557,
+      1.209,
+      -1.0
+     ],
+     [
+      5.112,
+      1.04,
+      0.92,
+      0.08,
+      0.08,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -5.083,
+      1.155,
+      -1.135,
+      0.557,
+      1.209,
+      -1.0
+     ],
+     [
+      5.112,
+      1.04,
+      -0.92,
+      0.08,
+      0.08,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 16580,
+     "draw_calls": 10
+    },
+    "lod1": {
+     "triangles": 1836,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 564,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 542696,
+   "nodes": {
+    "joints": [
+     "body",
+     "door_fl",
+     "door_fr",
+     "steer",
+     "hub_fl",
+     "hub_fr",
+     "wheel_fl",
+     "wheel_fr",
+     "wheel_rl",
+     "wheel_rr"
+    ]
+   },
+   "name": "18 tonne rigid lorry",
+   "type": "lorry",
+   "default_colour": "carred",
+   "wheelbase": 5.7,
+   "track": 2.02,
+   "wheel_radius": 0.5,
+   "front_axle_x": -3.7,
+   "rear_axle_x": 2.0,
+   "driver_eye": [
+    -3.68,
+    2.39,
+    -0.579
+   ],
+   "seat": [
+    -3.76,
+    1.75,
+    -0.579
+   ],
+   "steering_wheel": [
+    -4.18,
+    1.97,
+    -0.579
+   ],
+   "driver_door": "door_fr",
+   "door_open_deg": 68,
+   "door_hinge": [
+    -4.64,
+    1.26,
+    -1.19
+   ],
+   "door_position": [
+    -4.06,
+    1.82,
+    -1.22
+   ],
+   "stand_to_enter": [
+    -3.58,
+    0,
+    -1.92
+   ],
+   "exit_position": [
+    -3.58,
+    0,
+    -1.97
+   ],
+   "cab_floor_height": 1.29,
+   "mass": 11800,
+   "top_speed": 25,
+   "accel_0_60": 38,
+   "steer_lock": 50,
+   "turning_circle": 19.4,
+   "suspension": 0.85,
+   "sound": "lorry"
+  },
+  "lorry_box": {
+   "file": "lorry_box.glb",
+   "length": 7.4,
+   "width": 2.3,
+   "width_mirrors": 3.335,
+   "height": 2.71,
+   "lamps": {
+    "head": [
+     [
+      -3.694,
+      0.581,
+      0.691,
+      0.342,
+      0.1,
+      -1.0
+     ],
+     [
+      -3.694,
+      0.581,
+      -0.691,
+      0.342,
+      0.1,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      3.712,
+      0.82,
+      0.945,
+      0.15,
+      0.08,
+      1.0
+     ],
+     [
+      3.712,
+      0.82,
+      -0.945,
+      0.15,
+      0.08,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -3.683,
+      0.984,
+      1.021,
+      0.513,
+      0.927,
+      -1.0
+     ],
+     [
+      3.712,
+      0.82,
+      0.82,
+      0.08,
+      0.08,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -3.683,
+      0.984,
+      -1.021,
+      0.513,
+      0.927,
+      -1.0
+     ],
+     [
+      3.712,
+      0.82,
+      -0.82,
+      0.08,
+      0.08,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 16358,
+     "draw_calls": 10
+    },
+    "lod1": {
+     "triangles": 1770,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 530,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 530768,
+   "nodes": {
+    "joints": [
+     "body",
+     "door_fl",
+     "door_fr",
+     "steer",
+     "hub_fl",
+     "hub_fr",
+     "wheel_fl",
+     "wheel_fr",
+     "wheel_rl",
+     "wheel_rr"
+    ]
+   },
+   "name": "7.5 tonne box lorry",
+   "type": "lorry",
+   "default_colour": "carblue",
+   "wheelbase": 3.95,
+   "track": 1.72,
+   "wheel_radius": 0.395,
+   "front_axle_x": -2.56,
+   "rear_axle_x": 1.39,
+   "driver_eye": [
+    -2.38,
+    1.96,
+    -0.474
+   ],
+   "seat": [
+    -2.46,
+    1.32,
+    -0.474
+   ],
+   "steering_wheel": [
+    -2.88,
+    1.51,
+    -0.474
+   ],
+   "driver_door": "door_fr",
+   "door_open_deg": 68,
+   "door_hinge": [
+    -3.3,
+    0.85,
+    -1.01
+   ],
+   "door_position": [
+    -2.8,
+    1.36,
+    -1.04
+   ],
+   "stand_to_enter": [
+    -2.4,
+    0,
+    -1.74
+   ],
+   "exit_position": [
+    -2.4,
+    0,
+    -1.79
+   ],
+   "cab_floor_height": 0.88,
+   "mass": 5200,
+   "top_speed": 25,
+   "accel_0_60": 26,
+   "steer_lock": 46,
+   "turning_circle": 14.6,
+   "suspension": 0.75,
+   "sound": "lorry"
+  },
+  "moped": {
+   "file": "moped.glb",
+   "length": 1.86,
+   "width": 0.8,
+   "width_mirrors": 1.338,
+   "height": 0.791,
+   "lamps": {
+    "head": [
+     [
+      -0.522,
+      0.954,
+      0.01,
+      0.08,
+      0.088,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      0.907,
+      0.675,
+      0.008,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -0.521,
+      0.6,
+      0.167,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      0.871,
+      0.665,
+      0.127,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -0.521,
+      0.6,
+      -0.167,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      0.871,
+      0.665,
+      -0.127,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 7386,
+     "draw_calls": 9
+    },
+    "lod1": {
+     "triangles": 3623,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 713,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 343964,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r"
+    ]
+   },
+   "name": "Moped with delivery box",
+   "type": "bike",
+   "default_colour": "carwhite",
+   "wheelbase": 1.29,
+   "track": 0,
+   "wheel_radius": 0.245,
+   "front_axle_x": -0.66,
+   "rear_axle_x": 0.63,
+   "rider_eye": [
+    0.12,
+    1.5,
+    0.0
+   ],
+   "driver_eye": [
+    0.12,
+    1.5,
+    0.0
+   ],
+   "seat": [
+    0.24,
+    0.795,
+    0.0
+   ],
+   "seat_height": 0.795,
+   "rider_hips": [
+    0.26,
+    0.885,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.235,
+     1.022,
+     0.29
+    ],
+    "right": [
+     -0.235,
+     1.022,
+     -0.29
+    ]
+   },
+   "feet": {
+    "left": [
+     -0.16,
+     0.378,
+     0.11
+    ],
+    "right": [
+     -0.16,
+     0.378,
+     -0.11
+    ]
+   },
+   "torso_lean_deg": 3,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.11,
+   "max_lean": 0.6,
+   "mass": 118,
+   "top_speed": 26,
+   "accel_0_60": 24,
+   "steer_lock": 42,
+   "turning_circle": 3.8,
+   "suspension": 0.6,
+   "sound": "moped"
+  },
+  "motorbike": {
+   "file": "motorbike.glb",
+   "length": 2.06,
+   "width": 0.86,
+   "width_mirrors": 1.292,
+   "height": 0.888,
+   "lamps": {
+    "head": [
+     [
+      -0.657,
+      0.885,
+      0.022,
+      0.093,
+      0.123,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      0.897,
+      0.912,
+      0.005,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -0.616,
+      0.845,
+      0.197,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      0.831,
+      0.845,
+      0.162,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -0.616,
+      0.845,
+      -0.197,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      0.831,
+      0.845,
+      -0.162,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 10818,
+     "draw_calls": 9
+    },
+    "lod1": {
+     "triangles": 4080,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 904,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 466504,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r"
+    ]
+   },
+   "name": "Motorbike",
+   "type": "bike",
+   "default_colour": "carred",
+   "wheelbase": 1.42,
+   "track": 0,
+   "wheel_radius": 0.3,
+   "front_axle_x": -0.72,
+   "rear_axle_x": 0.7,
+   "rider_eye": [
+    0.02,
+    1.5,
+    0.0
+   ],
+   "driver_eye": [
+    0.02,
+    1.5,
+    0.0
+   ],
+   "seat": [
+    0.2,
+    0.84,
+    0.0
+   ],
+   "seat_height": 0.84,
+   "rider_hips": [
+    0.22,
+    0.93,
+    0.0
+   ],
+   "pillion_seat": [
+    0.5,
+    0.92,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.295,
+     1.063,
+     0.35
+    ],
+    "right": [
+     -0.295,
+     1.063,
+     -0.35
+    ]
+   },
+   "feet": {
+    "left": [
+     0.15,
+     0.39,
+     0.2
+    ],
+    "right": [
+     0.15,
+     0.39,
+     -0.2
+    ]
+   },
+   "torso_lean_deg": 18,
+   "stand_to_enter": [
+    0.15,
+    0,
+    0.75
+   ],
+   "exit_position": [
+    0.15,
+    0,
+    0.8
+   ],
+   "park_lean": 0.13,
+   "max_lean": 0.75,
+   "mass": 195,
+   "top_speed": 58,
+   "accel_0_60": 3.9,
+   "steer_lock": 33,
+   "turning_circle": 5.6,
+   "suspension": 0.5,
+   "sound": "motorbike"
+  }
+ }
+}

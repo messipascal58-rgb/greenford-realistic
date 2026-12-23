@@ -1,0 +1,650 @@
+{
+ "facing": "+X",
+ "up": "+Y",
+ "units": "m",
+ "anims": "anims.glb",
+ "seatHeight": 0.45,
+ "lodDistance": 25,
+ "note": "clip speed is for the unscaled skeleton: metres a second = clips[name+suffix].speed * person.scale * root scale. person.walkSpeed has it worked out.",
+ "thigh": {
+  "_m": 0.399,
+  "_f": 0.4261
+ },
+ "clips": {
+  "walk_a_m": {
+   "seconds": 1.067,
+   "loop": true,
+   "speed": 1.396,
+   "source": "m_walk_neutral"
+  },
+  "walk_b_m": {
+   "seconds": 1.067,
+   "loop": true,
+   "speed": 1.348,
+   "source": "m_walk_neutral_02"
+  },
+  "walk_c_m": {
+   "seconds": 1.567,
+   "loop": true,
+   "speed": 0.709,
+   "source": "m_walk_stroll_01"
+  },
+  "idle_a_m": {
+   "seconds": 7.8,
+   "loop": true,
+   "source": "m_idle_neutral_07 666+234 close 1.1deg foot 0mm"
+  },
+  "idle_b_m": {
+   "seconds": 6.6,
+   "loop": true,
+   "source": "m_idle_neutral_04 311+198 close 1.3deg foot 0mm"
+  },
+  "idle_c_m": {
+   "seconds": 8.0,
+   "loop": true,
+   "source": "m_idle_neutral_09 126+240 close 1.7deg foot 1mm"
+  },
+  "wait_impatient_m": {
+   "seconds": 9.6,
+   "loop": true,
+   "source": "m_idle_waiting_01 340+288 close 13.1deg foot 0mm"
+  },
+  "talk_a_m": {
+   "seconds": 10.2,
+   "loop": true,
+   "source": "m_gestic_talk_neutral_02 145+306 close 4.2deg foot 0mm"
+  },
+  "talk_b_m": {
+   "seconds": 9.0,
+   "loop": true,
+   "source": "m_gestic_listen_neutral_01 245+270 close 3.5deg foot 0mm"
+  },
+  "phone_stand_m": {
+   "seconds": 7.0,
+   "loop": true,
+   "source": "m_cell_phone_textmessage 205+210 close 2.4deg foot 0mm"
+  },
+  "look_around_m": {
+   "seconds": 4.633,
+   "loop": true,
+   "source": "m_idle_look_around_01 0+139 close 0.0deg foot 0mm"
+  },
+  "sit_m": {
+   "seconds": 8.0,
+   "loop": true,
+   "seat": 0.454,
+   "source": "m_sit_chair_idle_neutral_01 135+240 close 3.8deg foot 2mm"
+  },
+  "walk_phone_m": {
+   "seconds": 1.067,
+   "loop": true,
+   "speed": 1.348,
+   "source": "m_walk_neutral_02 + arm/head m_cell_phone_textmessage 205+210 close 2.4deg foot 0mm"
+  },
+  "sit_phone_m": {
+   "seconds": 8.0,
+   "loop": true,
+   "seat": 0.454,
+   "source": "m_sit_chair_idle_neutral_01 135+240 close 3.8deg foot 2mm + arm/head m_cell_phone_textmessage 205+210 close 2.4deg foot 0mm"
+  },
+  "turn_left_m": {
+   "seconds": 2.333,
+   "loop": false,
+   "oneShot": true,
+   "yaw": 90.0,
+   "shift": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "source": "m_turn_left_90"
+  },
+  "turn_right_m": {
+   "seconds": 2.167,
+   "loop": false,
+   "oneShot": true,
+   "yaw": -90.0,
+   "shift": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "source": "m_turn_right_90"
+  },
+  "walk_a_f": {
+   "seconds": 1.233,
+   "loop": true,
+   "speed": 1.312,
+   "source": "f_walk_neutral"
+  },
+  "walk_b_f": {
+   "seconds": 1.2,
+   "loop": true,
+   "speed": 1.284,
+   "source": "f_walk_neutral_01"
+  },
+  "walk_c_f": {
+   "seconds": 1.367,
+   "loop": true,
+   "speed": 0.913,
+   "source": "f_walk_neutral_03"
+  },
+  "idle_a_f": {
+   "seconds": 6.4,
+   "loop": true,
+   "source": "f_idle_neutral_02 21+192 close 1.4deg foot 0mm"
+  },
+  "idle_b_f": {
+   "seconds": 6.0,
+   "loop": true,
+   "source": "f_idle_neutral_05 256+180 close 2.2deg foot 0mm"
+  },
+  "idle_c_f": {
+   "seconds": 6.6,
+   "loop": true,
+   "source": "f_idle_neutral_04 21+198 close 2.5deg foot 2mm"
+  },
+  "wait_impatient_f": {
+   "seconds": 11.0,
+   "loop": true,
+   "source": "f_idle_waiting_01 580+330 close 8.1deg foot 13mm"
+  },
+  "talk_a_f": {
+   "seconds": 11.0,
+   "loop": true,
+   "source": "f_gestic_talk_neutral_02 415+330 close 5.3deg foot 0mm"
+  },
+  "talk_b_f": {
+   "seconds": 9.0,
+   "loop": true,
+   "source": "f_gestic_listen_neutral_01 115+270 close 3.2deg foot 0mm"
+  },
+  "phone_stand_f": {
+   "seconds": 9.0,
+   "loop": true,
+   "source": "f_cell_phone_textmessage 235+270 close 2.0deg foot 0mm"
+  },
+  "look_around_f": {
+   "seconds": 4.467,
+   "loop": true,
+   "source": "f_idle_look_around_01 0+134 close 0.0deg foot 0mm"
+  },
+  "sit_f": {
+   "seconds": 8.0,
+   "loop": true,
+   "seat": 0.473,
+   "source": "f_sit_chair_idle_relaxed_01 215+240 close 9.6deg foot 4mm"
+  },
+  "walk_phone_f": {
+   "seconds": 1.2,
+   "loop": true,
+   "speed": 1.284,
+   "source": "f_walk_neutral_01 + arm/head f_cell_phone_textmessage 235+270 close 2.0deg foot 0mm"
+  },
+  "sit_phone_f": {
+   "seconds": 8.0,
+   "loop": true,
+   "seat": 0.473,
+   "source": "f_sit_chair_idle_relaxed_01 215+240 close 9.6deg foot 4mm + arm/head f_cell_phone_textmessage 235+270 close 2.0deg foot 0mm"
+  },
+  "turn_left_f": {
+   "seconds": 2.333,
+   "loop": false,
+   "oneShot": true,
+   "yaw": 90.0,
+   "shift": [
+    -0.029,
+    0.0,
+    -0.057
+   ],
+   "source": "f_turn_left_90"
+  },
+  "turn_right_f": {
+   "seconds": 2.333,
+   "loop": false,
+   "oneShot": true,
+   "yaw": -90.0,
+   "shift": [
+    -0.018,
+    0.0,
+    0.155
+   ],
+   "source": "f_turn_right_90"
+  }
+ },
+ "people": [
+  {
+   "file": "person_1.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.84,
+   "scale": 1.0166,
+   "triangles": 6348,
+   "trianglesLod1": 1778,
+   "bytes": 577856,
+   "description": "Black man, 30s, tall and slim; open denim jacket, white T-shirt, light jeans, white trainers",
+   "source": "Microsoft Rocketbox Male_Adult_12",
+   "walkSpeed": {
+    "walk_a": 1.419,
+    "walk_b": 1.37,
+    "walk_c": 0.72,
+    "walk_phone": 1.37
+   }
+  },
+  {
+   "file": "person_2.glb",
+   "sex": "female",
+   "clipSuffix": "_f",
+   "height": 1.63,
+   "scale": 0.9395,
+   "triangles": 6606,
+   "trianglesLod1": 1760,
+   "bytes": 382748,
+   "description": "Woman, 40s, dusty-blue fringed headscarf, long slate tunic and trousers, flat shoes",
+   "source": "Microsoft Rocketbox Female_Adult_06",
+   "walkSpeed": {
+    "walk_a": 1.233,
+    "walk_b": 1.207,
+    "walk_c": 0.858,
+    "walk_phone": 1.207
+   }
+  },
+  {
+   "file": "person_3.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.74,
+   "scale": 0.9613,
+   "triangles": 6620,
+   "trianglesLod1": 1777,
+   "bytes": 570448,
+   "description": "White man, about 70, grey hair; tweed jacket, dark red shirt, black trousers",
+   "source": "Microsoft Rocketbox Male_Adult_03",
+   "walkSpeed": {
+    "walk_a": 1.342,
+    "walk_b": 1.296,
+    "walk_c": 0.681,
+    "walk_phone": 1.296
+   }
+  },
+  {
+   "file": "person_4.glb",
+   "sex": "female",
+   "clipSuffix": "_f",
+   "height": 1.61,
+   "scale": 0.928,
+   "triangles": 7359,
+   "trianglesLod1": 1745,
+   "bytes": 486000,
+   "description": "East Asian woman, 20s, black bob; strappy brick-red summer top, black trousers, flats",
+   "source": "Microsoft Rocketbox Female_Adult_03",
+   "walkSpeed": {
+    "walk_a": 1.218,
+    "walk_b": 1.192,
+    "walk_c": 0.847,
+    "walk_phone": 1.192
+   }
+  },
+  {
+   "file": "person_5.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.77,
+   "scale": 0.9779,
+   "triangles": 7419,
+   "trianglesLod1": 1778,
+   "bytes": 530540,
+   "description": "South Asian man, 20s, goatee and cap; navy and grey zip hoodie, jeans, trainers, backpack",
+   "source": "Microsoft Rocketbox Male_Adult_17",
+   "walkSpeed": {
+    "walk_a": 1.365,
+    "walk_b": 1.318,
+    "walk_c": 0.693,
+    "walk_phone": 1.318
+   }
+  },
+  {
+   "file": "person_6.glb",
+   "sex": "female",
+   "clipSuffix": "_f",
+   "height": 1.59,
+   "scale": 0.9164,
+   "triangles": 7418,
+   "trianglesLod1": 1779,
+   "bytes": 604216,
+   "description": "White woman, 60s, grey hair tied up; long brown cardigan, white shirt, dark trousers, cross-body bag",
+   "source": "Microsoft Rocketbox Female_Adult_09; age lines from Male_Adult_03",
+   "walkSpeed": {
+    "walk_a": 1.203,
+    "walk_b": 1.177,
+    "walk_c": 0.837,
+    "walk_phone": 1.177
+   }
+  },
+  {
+   "file": "person_7.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.73,
+   "scale": 0.9558,
+   "triangles": 6472,
+   "trianglesLod1": 1778,
+   "bytes": 459156,
+   "description": "White man, 50s, heavier build, receding hair; grey shirt, belt, chinos, brown shoes",
+   "source": "Microsoft Rocketbox Male_Adult_14",
+   "walkSpeed": {
+    "walk_a": 1.334,
+    "walk_b": 1.288,
+    "walk_c": 0.677,
+    "walk_phone": 1.288
+   }
+  },
+  {
+   "file": "person_8.glb",
+   "sex": "female",
+   "clipSuffix": "_f",
+   "height": 1.7,
+   "scale": 0.9798,
+   "triangles": 7419,
+   "trianglesLod1": 1767,
+   "bytes": 588236,
+   "description": "Mixed-heritage woman, 30s, dark curly hair up; brown knitted jumper and skirt, belt, tall boots",
+   "source": "Microsoft Rocketbox Female_Adult_11",
+   "walkSpeed": {
+    "walk_a": 1.286,
+    "walk_b": 1.258,
+    "walk_c": 0.895,
+    "walk_phone": 1.258
+   }
+  },
+  {
+   "file": "person_9.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.8,
+   "scale": 0.9945,
+   "triangles": 6794,
+   "trianglesLod1": 1779,
+   "bytes": 427812,
+   "description": "Man of mixed heritage, 30s, cropped hair; charcoal check suit, pale blue shirt, dark tie, black shoes",
+   "source": "Microsoft Rocketbox Business_Male_05",
+   "walkSpeed": {
+    "walk_a": 1.388,
+    "walk_b": 1.34,
+    "walk_c": 0.705,
+    "walk_phone": 1.34
+   }
+  },
+  {
+   "file": "person_10.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.71,
+   "scale": 0.9448,
+   "triangles": 6918,
+   "trianglesLod1": 1778,
+   "bytes": 418580,
+   "description": "South Asian man, 60s, greying beard and knitted prayer cap; grey-blue shalwar kameez, sandals",
+   "source": "Microsoft Rocketbox Male_Adult_15; age lines from Male_Adult_03",
+   "walkSpeed": {
+    "walk_a": 1.319,
+    "walk_b": 1.274,
+    "walk_c": 0.67,
+    "walk_phone": 1.274
+   }
+  },
+  {
+   "file": "person_11.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.74,
+   "scale": 0.9613,
+   "triangles": 6060,
+   "trianglesLod1": 1777,
+   "bytes": 429900,
+   "description": "Black young man, about 18; bottle-green hoodie with the hood up, dark trousers, trainers",
+   "source": "Microsoft Rocketbox Male_Adult_18",
+   "walkSpeed": {
+    "walk_a": 1.342,
+    "walk_b": 1.296,
+    "walk_c": 0.681,
+    "walk_phone": 1.296
+   }
+  },
+  {
+   "file": "person_12.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.79,
+   "scale": 0.989,
+   "triangles": 7260,
+   "trianglesLod1": 1778,
+   "bytes": 428124,
+   "description": "White East European man, 30s, dark hair; yellow hi-vis vest over navy work clothes, gloves, tan boots, no logos",
+   "source": "Microsoft Rocketbox Construction_Male_08 (body) and Business_Male_06 (head)",
+   "walkSpeed": {
+    "walk_a": 1.38,
+    "walk_b": 1.333,
+    "walk_c": 0.701,
+    "walk_phone": 1.333
+   }
+  },
+  {
+   "file": "person_13.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.82,
+   "scale": 1.0055,
+   "triangles": 7361,
+   "trianglesLod1": 1778,
+   "bytes": 595012,
+   "description": "Black man, 20s, short afro and beard; blue bomber jacket with grey hood, mustard T-shirt, grey trousers, trainers",
+   "source": "Microsoft Rocketbox Male_Adult_04",
+   "walkSpeed": {
+    "walk_a": 1.403,
+    "walk_b": 1.355,
+    "walk_c": 0.713,
+    "walk_phone": 1.355
+   }
+  },
+  {
+   "file": "person_14.glb",
+   "sex": "female",
+   "clipSuffix": "_f",
+   "height": 1.65,
+   "scale": 0.951,
+   "triangles": 6098,
+   "trianglesLod1": 1730,
+   "bytes": 373908,
+   "description": "Middle Eastern woman, 30s, in hijab; long plum-grey abaya and headscarf, sandals",
+   "source": "Microsoft Rocketbox Female_Adult_10",
+   "walkSpeed": {
+    "walk_a": 1.248,
+    "walk_b": 1.221,
+    "walk_c": 0.868,
+    "walk_phone": 1.221
+   }
+  },
+  {
+   "file": "person_15.glb",
+   "sex": "female",
+   "clipSuffix": "_f",
+   "height": 1.69,
+   "scale": 0.9741,
+   "triangles": 7419,
+   "trianglesLod1": 1762,
+   "bytes": 522360,
+   "description": "Black woman, 30s, hair tied back; teal blazer, white blouse, grey trousers",
+   "source": "Microsoft Rocketbox Business_Female_01",
+   "walkSpeed": {
+    "walk_a": 1.278,
+    "walk_b": 1.251,
+    "walk_c": 0.889,
+    "walk_phone": 1.251
+   }
+  },
+  {
+   "file": "person_16.glb",
+   "sex": "female",
+   "clipSuffix": "_f",
+   "height": 1.66,
+   "scale": 0.9568,
+   "triangles": 7433,
+   "trianglesLod1": 1730,
+   "bytes": 703564,
+   "description": "White East European woman, 40s, brown bob; dusty-rose wrap cardigan, dark jeans, boots, shopping bag in the left hand",
+   "source": "Microsoft Rocketbox Female_Adult_14",
+   "carry": "L",
+   "walkSpeed": {
+    "walk_a": 1.256,
+    "walk_b": 1.229,
+    "walk_c": 0.874,
+    "walk_phone": 1.229
+   }
+  },
+  {
+   "file": "person_17.glb",
+   "sex": "female",
+   "clipSuffix": "_f",
+   "height": 1.58,
+   "scale": 0.9107,
+   "triangles": 7327,
+   "trianglesLod1": 1666,
+   "bytes": 680808,
+   "description": "White woman, late 60s, silver bob and glasses; moss-green jacket, dark trousers",
+   "source": "Microsoft Rocketbox Business_Female_02; age lines from Male_Adult_03",
+   "walkSpeed": {
+    "walk_a": 1.195,
+    "walk_b": 1.17,
+    "walk_c": 0.832,
+    "walk_phone": 1.17
+   }
+  },
+  {
+   "file": "person_18.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.75,
+   "scale": 0.9669,
+   "triangles": 7335,
+   "trianglesLod1": 1778,
+   "bytes": 463384,
+   "description": "Sikh man, 40s, full beard, navy turban; dark red zip cardigan, grey trousers, brown shoes",
+   "source": "Microsoft Rocketbox Male_Adult_13; face picture from Male_Adult_15 and Male_Adult_19",
+   "walkSpeed": {
+    "walk_a": 1.349,
+    "walk_b": 1.303,
+    "walk_c": 0.685,
+    "walk_phone": 1.303
+   }
+  },
+  {
+   "file": "person_19.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.7,
+   "scale": 0.9392,
+   "triangles": 7366,
+   "trianglesLod1": 1777,
+   "bytes": 456772,
+   "description": "East Asian young man, about 17; slate zip top, black trousers, white trainers, headphones",
+   "source": "Microsoft Rocketbox Male_Adult_10",
+   "walkSpeed": {
+    "walk_a": 1.311,
+    "walk_b": 1.266,
+    "walk_c": 0.666,
+    "walk_phone": 1.266
+   }
+  },
+  {
+   "file": "person_20.glb",
+   "sex": "female",
+   "clipSuffix": "_f",
+   "height": 1.62,
+   "scale": 0.9337,
+   "triangles": 7352,
+   "trianglesLod1": 1625,
+   "bytes": 526960,
+   "description": "South Asian woman, early 20s, long dark hair; plain mustard T-shirt, jeans, tan shoes",
+   "source": "Microsoft Rocketbox Female_Adult_08",
+   "walkSpeed": {
+    "walk_a": 1.225,
+    "walk_b": 1.199,
+    "walk_c": 0.853,
+    "walk_phone": 1.199
+   }
+  },
+  {
+   "file": "person_21.glb",
+   "sex": "female",
+   "clipSuffix": "_f",
+   "height": 1.6,
+   "scale": 0.9222,
+   "triangles": 7420,
+   "trianglesLod1": 1749,
+   "bytes": 589816,
+   "description": "South Asian woman, 40s, dark hair tied back; camel belted jacket, faded jeans, boots",
+   "source": "Microsoft Rocketbox Female_Adult_07; age lines from Male_Adult_03",
+   "walkSpeed": {
+    "walk_a": 1.21,
+    "walk_b": 1.184,
+    "walk_c": 0.842,
+    "walk_phone": 1.184
+   }
+  },
+  {
+   "file": "person_22.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.76,
+   "scale": 0.9724,
+   "triangles": 7420,
+   "trianglesLod1": 1578,
+   "bytes": 572096,
+   "description": "White man, 60s, grey beard; navy gilet over a grey jumper, brown-grey trousers, tan boots",
+   "source": "Microsoft Rocketbox Male_Adult_05; age lines from Male_Adult_03",
+   "walkSpeed": {
+    "walk_a": 1.357,
+    "walk_b": 1.311,
+    "walk_c": 0.689,
+    "walk_phone": 1.311
+   }
+  },
+  {
+   "file": "person_23.glb",
+   "sex": "female",
+   "clipSuffix": "_f",
+   "height": 1.71,
+   "scale": 0.9856,
+   "triangles": 7410,
+   "trianglesLod1": 1759,
+   "bytes": 531612,
+   "description": "White East European woman, 20s, blonde ponytail; sage-green shirt, faded jeans",
+   "source": "Microsoft Rocketbox Female_Adult_01",
+   "walkSpeed": {
+    "walk_a": 1.293,
+    "walk_b": 1.266,
+    "walk_c": 0.9,
+    "walk_phone": 1.266
+   }
+  },
+  {
+   "file": "person_24.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.72,
+   "scale": 0.9503,
+   "triangles": 6688,
+   "trianglesLod1": 1779,
+   "bytes": 440308,
+   "description": "South Asian man, 40s, receding hair, goatee; checked shirt with rolled sleeves, dark trousers, black shoes",
+   "source": "Microsoft Rocketbox Male_Adult_08; face picture from Police_Male_01",
+   "walkSpeed": {
+    "walk_a": 1.326,
+    "walk_b": 1.281,
+    "walk_c": 0.673,
+    "walk_phone": 1.281
+   }
+  }
+ ]
+}
