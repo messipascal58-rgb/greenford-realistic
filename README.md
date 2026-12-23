@@ -8,3 +8,5 @@ A hobby project by Pascal. It goes with the shared Greenford game at https://git
 Road layout is from OpenStreetMap. Many houses, building heights and colours are guesses, and the shop names are made up. Sources and licences are in `credits.txt`.
 
 The MIT licence file here covers only the people (Microsoft Rocketbox), not the whole project.
+
+**Play together:** press P, open a room and send the invite link. The page connects players straight to each other, with voice, using PeerJS.
