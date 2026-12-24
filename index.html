@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Greenford Station street</title>
 <meta name="claude:search" content="A realistic 3D street you can walk around in the browser: Greenford Station, inside and out, the railway arch and the shops on Oldfield Lane North on a sunny afternoon. Go through the ticket hall and gates, up the stairs or escalator, and watch tube trains stop at the platforms. An open-world, GTA-style city walk test. Walk with W A S D and the mouse, or by touch on a phone.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hammersmith+One&display=swap">
 <style>
 :root{--navy:#1c2678;--ink:#fff}
@@ -31,6 +31,43 @@ button:disabled{opacity:.75;cursor:progress}button:focus-visible{outline:3px sol
 #mpp button{min-height:44px;font-size:16px;padding:0 16px}#mpp .r{display:flex;gap:8px}#mpp .r button{height:44px}#mpp .r input{flex:1;min-width:0}#mpx{float:right;background:#0000;color:#fff;text-decoration:underline;margin:-6px -10px 0 0}#mplist{list-style:none;margin:0;padding:0}#mplist li{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}#mplist span{overflow:hidden;text-overflow:ellipsis}#ride #mic.live{background:#b3261e}
 [hidden]{display:none!important}
 @media(max-width:640px){#jump{gap:4px;max-width:78vw}#jump button{font-size:13px;padding:0 9px;min-height:40px}#ride{bottom:64px}#speed{bottom:122px}#say{bottom:170px}#credit{font-size:11px}}
+#dot{--g:8px;position:fixed;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #0007;pointer-events:none}
+#dot i{position:absolute;left:1px;top:1px;width:2px;height:9px;margin:-4.5px 0 0 0;background:#fff;box-shadow:0 0 0 1px #0006;transform:translateY(calc(-1*var(--g)))}#dot i:nth-child(2){transform:translateY(var(--g))}#dot i:nth-child(3){transform:rotate(90deg) translateY(var(--g))}#dot i:nth-child(4){transform:rotate(90deg) translateY(calc(-1*var(--g)))}
+#hit{position:fixed;left:50%;top:50%;width:30px;height:30px;margin:-15px;opacity:0;pointer-events:none;background:linear-gradient(45deg,#0000 47%,#fff 47% 53%,#0000 53%),linear-gradient(-45deg,#0000 47%,#fff 47% 53%,#0000 53%);-webkit-mask:radial-gradient(circle,#0000 5px,#000 6px);mask:radial-gradient(circle,#0000 5px,#000 6px)}#hit.on{opacity:1}#hit.head{transform:scale(1.35);filter:sepia(1) saturate(9) hue-rotate(-10deg)}
+#scope{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#000,#000) 50% 50%/1.5px min(82vh,82vw) no-repeat,linear-gradient(#000,#000) 50% 50%/min(82vh,82vw) 1.5px no-repeat,radial-gradient(circle at 50% 50%,#0000 min(40vh,40vw),#000 min(41vh,41vw))}
+#hurt{position:fixed;inset:0;opacity:0;pointer-events:none;box-shadow:inset 0 0 18vmin 5vmin #8a1010}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}.on-play #hud{display:block}#hud button{pointer-events:auto}
+#health{position:absolute;right:16px;bottom:40px;width:190px;height:9px;background:#0b1038a6;border-radius:5px;overflow:hidden}#health i{display:block;height:100%;width:100%;background:#fff;transition:width .15s}#health.safe i{background:#7fd6ff}
+#gun{position:absolute;right:16px;bottom:56px;min-height:0;padding:2px 0;background:none;color:#fff;font-size:24px;text-shadow:0 1px 5px #000c;font-variant-numeric:tabular-nums}
+#guns{position:absolute;right:16px;bottom:96px;display:flex;gap:4px}#guns button{min-height:32px;padding:0 9px;font-size:13px;background:#1c26789c;color:#fff}#guns button.lit{background:#fff;color:var(--navy)}
+#wanted{position:absolute;left:50%;top:116px;transform:translateX(-50%);background:#1257c9;padding:6px 16px;border-radius:4px;font-size:17px;animation:blue 1s steps(2,jump-none) infinite}@keyframes blue{50%{background:#0c2f7a}}
+#feed{position:absolute;left:16px;top:48px}#feed p{margin:0 0 4px;font-size:16px;text-shadow:0 1px 4px #000d}
+#bubs{position:fixed;inset:0;overflow:hidden;pointer-events:none}.bub{position:absolute;left:0;top:0;margin:0;max-width:230px;width:max-content;background:#fff;color:#14161f;padding:6px 11px;border-radius:9px;font-size:16px;line-height:1.25;box-shadow:0 2px 8px #0005}
+#talk{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);display:flex;gap:10px;z-index:3}#talk button{min-height:48px;font-size:16px;padding:0 18px;white-space:nowrap}
+#fade{position:fixed;inset:0;background:#080a14;display:grid;place-items:center;pointer-events:none;transition:opacity .5s;z-index:1}#fade p{font-size:clamp(28px,5vw,46px);margin:0}
+@media(prefers-reduced-motion:reduce){#wanted{animation:none}}
+#setp{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,400px);background:var(--navy);padding:22px 24px;border-radius:6px;z-index:6}#setp h2{margin:0 0 14px;font-size:26px;font-weight:400}#setp label{display:block}#setp input[type=range]{width:100%;height:40px;margin:0 0 8px;accent-color:#ffd23f}#setp .ck{display:flex;gap:10px;align-items:center;min-height:44px}#setp .ck input{width:22px;height:22px}#setx{float:right;background:#0000;color:#fff;text-decoration:underline;margin:-6px -10px 0 0;padding:0 14px;font-size:16px}
+#menu,#joy,#tb,.ph{display:none}
+.touch .kb{display:none}.touch .ph{display:inline}
+.touch{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+.touch.play #menu{display:block;position:fixed;right:calc(12px + env(safe-area-inset-right));top:12px;min-height:44px;font-size:15px;padding:0 16px;background:#1c2678d9;color:#fff;z-index:4}
+.touch.play #where{left:calc(16px + env(safe-area-inset-left))}
+.touch.play #jump,.touch.play #ride,.touch.play #credit{display:none}
+.touch.play.open #jump,.touch.play.open #ride{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;position:fixed;left:0;right:0;max-width:none;z-index:3;background:#0b1038ee;padding:12px calc(14px + env(safe-area-inset-right)) 12px calc(14px + env(safe-area-inset-left))}
+.touch.play.open #jump{top:0;bottom:auto;padding-top:66px}.touch.play.open #ride{bottom:0;padding-bottom:40px}.touch.play.open #jump button,.touch.play.open #ride button{min-height:46px;font-size:15px;padding:0 8px;background:#2f3ca0}.touch.play.open #credit{display:block;z-index:4;font-size:11px}
+.touch.play.open #tb,.touch.play.open #joy{display:none}
+.touch.play #joy{display:block;position:fixed;left:calc(96px + env(safe-area-inset-left));top:calc(100% - 96px);width:116px;height:116px;margin:-58px;border-radius:50%;border:2px solid #fff6;background:#0b10382e;pointer-events:none;opacity:.55}
+#joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#ffffffa6}#joy.on{opacity:1}#joy.run{border-color:#ffd23f}#joy.run i{background:#ffd23fd9}
+.touch.play #tb{display:block}#tb button{display:none;position:fixed;width:70px;height:70px;min-height:0;padding:0;border-radius:50%;font-size:14px;line-height:1.1;background:#1c2678b8;color:#fff;border:2px solid #ffffff59;touch-action:none;right:calc(var(--r) + env(safe-area-inset-right));bottom:calc(var(--b) + env(safe-area-inset-bottom));z-index:2}
+#tb button.hot{background:#3f4fc4}#tb button.lit{background:#ffd23f;color:#1c2678;border-color:#ffd23f}
+#tb #bFire{--r:182px;--b:40px;width:88px;height:88px;font-size:17px;background:#b3261ec9}#tb #bFire.hot{background:#e0453b}#tb #bLoad{--r:190px;--b:140px;width:62px;height:62px;font-size:13px}
+.touch #guns{display:none}.touch #health{right:auto;left:50%;transform:translateX(-50%);bottom:12px;width:170px}.touch #gun{right:auto;left:50%;transform:translateX(-50%);bottom:24px;min-height:44px;font-size:18px;padding:0 14px;white-space:nowrap}.touch #feed{top:44px}.touch #feed p{font-size:14px}.touch #talk{bottom:auto;top:22%}.touch #wanted{font-size:15px;top:12px}
+@media(orientation:portrait){#tb #bFire{--r:104px;--b:184px}#tb #bLoad{--r:204px;--b:196px}.touch #gun{bottom:290px}.touch #health{bottom:282px}.touch #wanted{top:66px}.touch #feed{top:104px}}
+#bJump{--r:18px;--b:26px}#bCrouch{--r:98px;--b:18px}#bAim{--r:18px;--b:106px}#bSprint{--r:98px;--b:98px}#tb #bCar{--r:18px;--b:188px;width:auto;height:48px;border-radius:24px;padding:0 20px;background:#ffd23f;color:#1c2678;border:0;font-size:16px}
+.m-foot #bFire,.m-foot #bLoad,.m-foot #bJump,.m-foot #bCrouch,.m-foot #bAim,.m-foot #bSprint,.m-train #bAim,.m-train #bCrouch,.m-near #bCar,.m-car #bGas,.m-car #bBrake,.m-car #bHand,.m-car #bHorn,.m-car #bOut{display:block!important}
+#tb #bGas{--r:18px;--b:22px;width:84px;height:112px;border-radius:14px;font-size:18px}#tb #bBrake{--r:112px;--b:22px;width:84px;height:84px;border-radius:14px;font-size:16px}#bHand{--r:18px;--b:146px}#bHorn{--r:98px;--b:122px}#tb #bOut{--r:178px;--b:122px;width:auto;height:48px;border-radius:24px;padding:0 16px}
+.touch.play #speed{right:auto;left:50%;transform:translateX(-50%);bottom:18px}.touch.play #say{bottom:auto;top:62px;z-index:3;font-size:16px}
+@media(max-height:360px){#tb button{width:60px;height:60px;font-size:12.5px}#tb #bFire{--r:156px;--b:32px;width:74px;height:74px}#tb #bLoad{--r:162px;--b:116px;width:54px;height:54px}#bCrouch{--r:86px}#bAim{--b:92px}#bSprint{--r:86px;--b:84px}#tb #bCar{--b:160px;height:42px}}
 [hidden]{display:none!important}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
@@ -38,15 +75,20 @@ button:disabled{opacity:.75;cursor:progress}button:focus-visible{outline:3px sol
 <body>
 <div id="where" role="status"></div>
 <div id="jump" hidden></div>
-<div id="ride" hidden><button id="board">Get on a train</button><button id="car" hidden>Drive this car</button><button id="view" hidden>Change view</button><button id="sit" hidden>Sit down</button><button id="skip" hidden>Next stop</button><button id="mute">Sound on</button><button id="mp" hidden>Play with friends</button><button id="mic" hidden>Mic off</button></div>
+<div id="ride" hidden><button id="board">Get on a train</button><button id="car" hidden>Drive this car</button><button id="view" hidden>Change view</button><button id="sit" hidden>Sit down</button><button id="skip" hidden>Next stop</button><button id="mute">Sound on</button><button id="mp" hidden>Play with friends</button><button id="mic" hidden>Mic off</button><button id="settings">Settings</button></div>
+<div id="dot" hidden><i></i><i></i><i></i><i></i></div><div id="hit"></div><div id="scope" hidden></div><div id="hurt"></div><div id="bubs"></div>
+<div id="hud"><div id="wanted" role="status" hidden>Police are after you</div><div id="feed" role="log"></div><div id="health"><i></i></div><button id="gun">Rook 9</button><div id="guns"><button data-i="0">0 Hands</button><button data-i="1">1 Pistol</button><button data-i="2">2 SMG</button><button data-i="3">3 Shotgun</button><button data-i="4">4 Rifle</button><button data-i="5">5 Sniper</button></div></div>
+<div id="talk" hidden><button id="tNo">No thanks<span class="kb"> (N)</span></button><button id="tYes">Go on then<span class="kb"> (Y)</span></button></div><div id="fade" hidden><p></p></div><button id="menu" aria-expanded="false">Menu</button><div id="joy"><i></i></div>
+<div id="tb"><button id="bFire">Shoot</button><button id="bLoad">Reload</button><button id="bCar">Get in</button><button id="bSprint">Sprint</button><button id="bAim">Aim</button><button id="bCrouch">Crouch</button><button id="bJump">Jump</button><button id="bGas">Go</button><button id="bBrake">Brake</button><button id="bHand">Drift</button><button id="bHorn">Horn</button><button id="bOut">Get out</button></div>
+<div id="setp" role="dialog" aria-labelledby="seth" hidden><button id="setx">Close</button><h2 id="seth">Settings</h2><label for="sLook">Look speed</label><input id="sLook" type="range" min=".3" max="2.5" step=".05"><label for="sAim">Look speed when aiming</label><input id="sAim" type="range" min=".2" max="1.2" step=".05"><label class="ck"><input id="sSwear" type="checkbox" checked> Swearing</label><label class="ck"><input id="sInv" type="checkbox"> Flip up and down</label></div>
 <div id="mpp" role="dialog" aria-labelledby="mph" hidden><button id="mpx" aria-label="Close">Close</button><h2 id="mph">Play with friends</h2>
 <p id="mpmsg" role="status"></p>
 <div id="mpset"><label for="mpname">Your name</label><input id="mpname" maxlength="16" autocomplete="nickname"><label for="mplook">What you look like</label><select id="mplook"></select><button id="mpgo">Open a room</button><p class="n">You connect straight to each other, so your internet address is shared with the people in the room. Only send the link to people you know.</p></div>
 <div id="mpon"><div id="mpinv"><label for="mplink">Invite link</label><div class="r"><input id="mplink" readonly><button id="mpcopy">Copy</button></div></div><ul id="mplist"></ul><button id="mpleave">Leave the room</button></div></div>
 <div id="speed" hidden></div>
 <div id="say" role="status" hidden></div>
-<div id="credit">Street layout © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Bus: <a href="https://creativecommons.org/licenses/by/4.0/">“London Bus 3D” by Vasyl Pavlyuchok, CC BY 4.0</a>, changed. <a href="credits.txt">All credits</a></div>
-<div id="start"><div><h1>Greenford Station</h1><p id="how">Your whole area of Greenford. Walk with W A S D, look with the mouse and hold Shift to run. Use the buttons to drive a car, get on a train or jump to a place. In a car, hold W to go and S to brake, steer with A and D, and press E to get out. Press C to change the view and P to play with friends. On a phone, drag the left side to move and the right side to look.</p><button id="go" disabled>Loading 0%</button></div></div>
+<div id="credit">Street layout © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Voices: Kokoro (Apache 2.0). Bus: <a href="https://creativecommons.org/licenses/by/4.0/">“London Bus 3D” by Vasyl Pavlyuchok, CC BY 4.0</a>, changed. <a href="credits.txt">All credits</a></div>
+<div id="start"><div><h1>Greenford Station</h1><p id="how"><span class="kb">Move with W A S D and the mouse. Shift sprints, Space jumps and climbs, C crouches or slides. Left mouse button or F shoots, right mouse button aims, R reloads, 1 to 5 change gun and 0 puts it away. E gets in and out of cars, and S reverses. B changes the view and P is for playing with friends.</span><span class="ph">Left thumb moves, right thumb looks. Push the left thumb right up to sprint. Tap the gun’s name to change it. In a car, hold Brake to reverse. Turn your phone sideways.</span></p><button id="go" disabled>Loading 0%</button></div></div>
 <script type="module" src="./walk.js"></script>
 </body>
 </html>

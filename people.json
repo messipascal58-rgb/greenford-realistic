@@ -99,6 +99,62 @@
    "speed": 3.075,
    "source": "m_run_neutral"
   },
+  "crouch_walk_m": {
+   "seconds": 1.067,
+   "loop": true,
+   "speed": 1.348,
+   "source": "made from m_walk / idle"
+  },
+  "crouch_idle_m": {
+   "seconds": 3.0,
+   "loop": true,
+   "source": "made from m_walk / idle"
+  },
+  "jump_m": {
+   "seconds": 0.45,
+   "loop": false,
+   "source": "made from m_walk / idle"
+  },
+  "fall_m": {
+   "seconds": 0.9,
+   "loop": true,
+   "source": "made from m_walk / idle"
+  },
+  "land_m": {
+   "seconds": 0.36,
+   "loop": false,
+   "source": "made from m_walk / idle"
+  },
+  "slide_m": {
+   "seconds": 0.7,
+   "loop": true,
+   "source": "made from m_walk / idle"
+  },
+  "vault_m": {
+   "seconds": 0.6,
+   "loop": false,
+   "source": "made from m_walk / idle"
+  },
+  "climb_m": {
+   "seconds": 1.0,
+   "loop": false,
+   "source": "made from m_walk / idle"
+  },
+  "down_m": {
+   "seconds": 0.75,
+   "loop": false,
+   "source": "made on the idle skeleton"
+  },
+  "hands_up_m": {
+   "seconds": 1.6,
+   "loop": true,
+   "source": "made on the idle skeleton"
+  },
+  "cower_m": {
+   "seconds": 0.7,
+   "loop": true,
+   "source": "made on the idle skeleton"
+  },
   "turn_left_m": {
    "seconds": 2.333,
    "loop": false,
@@ -210,6 +266,62 @@
    "loop": true,
    "speed": 3.157,
    "source": "f_run_neutral"
+  },
+  "crouch_walk_f": {
+   "seconds": 1.2,
+   "loop": true,
+   "speed": 1.284,
+   "source": "made from f_walk / idle"
+  },
+  "crouch_idle_f": {
+   "seconds": 3.0,
+   "loop": true,
+   "source": "made from f_walk / idle"
+  },
+  "jump_f": {
+   "seconds": 0.45,
+   "loop": false,
+   "source": "made from f_walk / idle"
+  },
+  "fall_f": {
+   "seconds": 0.9,
+   "loop": true,
+   "source": "made from f_walk / idle"
+  },
+  "land_f": {
+   "seconds": 0.36,
+   "loop": false,
+   "source": "made from f_walk / idle"
+  },
+  "slide_f": {
+   "seconds": 0.7,
+   "loop": true,
+   "source": "made from f_walk / idle"
+  },
+  "vault_f": {
+   "seconds": 0.6,
+   "loop": false,
+   "source": "made from f_walk / idle"
+  },
+  "climb_f": {
+   "seconds": 1.0,
+   "loop": false,
+   "source": "made from f_walk / idle"
+  },
+  "down_f": {
+   "seconds": 0.75,
+   "loop": false,
+   "source": "made on the idle skeleton"
+  },
+  "hands_up_f": {
+   "seconds": 1.6,
+   "loop": true,
+   "source": "made on the idle skeleton"
+  },
+  "cower_f": {
+   "seconds": 0.7,
+   "loop": true,
+   "source": "made on the idle skeleton"
   },
   "turn_left_f": {
    "seconds": 2.333,
@@ -668,6 +780,60 @@
     "walk_b": 1.281,
     "walk_c": 0.673,
     "walk_phone": 1.281
+   }
+  },
+  {
+   "file": "person_25.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.85,
+   "scale": 1.0221,
+   "triangles": 7223,
+   "trianglesLod1": 1779,
+   "bytes": 434472,
+   "description": "Police officer; white shirt, navy stab vest, black trousers",
+   "source": "Microsoft Rocketbox Police_Male_07",
+   "walkSpeed": {
+    "walk_a": 1.426,
+    "walk_b": 1.378,
+    "walk_c": 0.724,
+    "walk_phone": 1.378
+   }
+  },
+  {
+   "file": "person_26.glb",
+   "sex": "male",
+   "clipSuffix": "_m",
+   "height": 1.8,
+   "scale": 0.9945,
+   "triangles": 7122,
+   "trianglesLod1": 1777,
+   "bytes": 448788,
+   "description": "Police officer; white short sleeves, black stab vest, black trousers",
+   "source": "Microsoft Rocketbox Police_Male_06",
+   "walkSpeed": {
+    "walk_a": 1.388,
+    "walk_b": 1.34,
+    "walk_c": 0.705,
+    "walk_phone": 1.34
+   }
+  },
+  {
+   "file": "person_27.glb",
+   "sex": "female",
+   "clipSuffix": "_f",
+   "height": 1.7,
+   "scale": 0.9798,
+   "triangles": 7362,
+   "trianglesLod1": 1778,
+   "bytes": 486560,
+   "description": "Police officer; black jacket and trousers",
+   "source": "Microsoft Rocketbox Security_Female_01",
+   "walkSpeed": {
+    "walk_a": 1.286,
+    "walk_b": 1.258,
+    "walk_c": 0.895,
+    "walk_phone": 1.258
    }
   }
  ]

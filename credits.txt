@@ -11,3 +11,6 @@ Sign lettering: Inter (OFL) and Hammersmith One (OFL).
 3D in the browser: three.js, MIT licence.
 Playing together: PeerJS, (c) 2015 Michelle Bu and Eric Zhang, MIT licence (see LICENSE-PeerJS.txt).
 Everything else (station, bridge, shops, train, cars, street furniture, stations, sounds) was made for this project. Shop names, adverts and number plates are made up.
+Voices: made with Kokoro-82M by hexgrad, Apache 2.0 licence, run with kokoro-onnx, MIT licence. Every line was written for this project; no real person's voice.
+Police and other people: Microsoft Rocketbox avatars, MIT licence, clothes changed for this project.
+Guns, their names and their sounds were made for this project. Greenford Quay's shops are made up and stand where the real shops are.

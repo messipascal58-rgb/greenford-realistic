@@ -55,7 +55,7 @@ export async function loadPeople(packed, manifest = 'manifest.json', opts = {}) 
         if (name === curName && cur?.isRunning()) return cur;
         let a = actions.get(name);
         if (!a) { const c = clipFor(i, name); if (!c) { console.warn('people: no clip', name); return null; } a = mixer.clipAction(c); actions.set(name, a); }
-        const once = !!manifest.clips[name + P.clipSuffix]?.oneShot;
+        const once = manifest.clips[name + P.clipSuffix]?.loop === false;
         a.reset(); a.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, Infinity); a.clampWhenFinished = once; a.enabled = true; a.setEffectiveTimeScale(1).setEffectiveWeight(1);
         if (cur && cur !== a && fade > 0) { cur.fadeOut(fade); a.fadeIn(fade); } else if (cur && cur !== a) cur.stop();
         a.play(); cur = a; curName = name; show(); return a;
