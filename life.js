@@ -1,7 +1,7 @@
 // Street life: police on the beat, teenagers messing about, a dealer, robberies, and people who talk and run. Everyone here is made up.
 import * as THREE from 'three';
 import { hold } from './combat.js';
-import { LIFT } from './tower.js';
+import { LIFT, onRoof } from './tower.js';
 import { SHOPS, WALLS } from './quay.js';
 const $ = s => document.getElementById(s), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), P2 = Math.PI * 2;
 const MEN = [0, 6, 8, 11, 12, 21, 23], TEEN = [22, 10, 18, 19];
@@ -44,7 +44,7 @@ export class Life {
   // nobody else about while a match is on
   truce(on) { this.off = on; this.heat = 0; this.deadly = 0; this.nick = 0; $('wanted').hidden = true; this.ask(false); for (const o of this.bub.slice()) this.shut(o.N); if (on && this.rob) { this.hide(this.robber); this.hide(this.keeper); this.rob = null; this.robT = 60; } }
   // the police come up in the lift if you stay on the roof
-  roof(dt) { if (!this.heat || this.feet() < 40) { this.rt = 0; return; } this.rt = (this.rt || 0) + dt; if (this.rt < 14 || this.cops.some(c => c.state === 'run' && c.y > 40)) return; this.rt = 0; const [x, z] = LIFT.roof; for (const N of this.cops.filter(c => c.pair === 0 && c.state !== 'down')) { this.show(N, x + (N.lead ? .35 : -.35), z + (N.lead ? .3 : -.3)); N.y = 48.02; } this.combat.feed('Police are coming out of the lift'); this.quiet = 0; }
+  roof(dt) { if (!this.heat || this.feet() < 40 || !onRoof(this.player.x, this.player.z)) { this.rt = 0; return; } this.rt = (this.rt || 0) + dt; if (this.rt < 14 || this.cops.some(c => c.state === 'run' && c.y > 40)) return; this.rt = 0; const [x, z] = LIFT.roof; for (const N of this.cops.filter(c => c.pair === 0 && c.state !== 'down')) { this.show(N, x + (N.lead ? .35 : -.35), z + (N.lead ? .3 : -.3)); N.y = 48.02; } this.combat.feed('Police are coming out of the lift'); this.quiet = 0; }
   crime(x, z, k, w) { if (this.off) return; if (k === 0 || (k === 1 && this.rob && !this.rob.over && far(this.robber, { x, z }) < 60)) return; const was = this.heat; this.heat = Math.max(this.heat, [0, 26, 42, 60][k]); if (k > 1) this.deadly = 1; if (!was) { this.nick = 0; this.warn = this.t + 3.5; this.quiet = 0; this.bring(); const c = this.near(this.cops, { x, z }); if (c && this.where === 'station') this.say(c, 'cop_radio', 1); } }
   near(L, p, r = 1e9) { let b = null; for (const N of L) { if (N.state === 'gone' || N.state === 'down') continue; const d = far(N, p); if (d < r) r = d, b = N; } return b; }
   // makes sure some police are close enough to turn up

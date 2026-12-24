@@ -6,7 +6,7 @@ export class Mover {
   // c: player, segs, ground(x,z,from), feet() / setFeet(v), cars() -> {x,z,y,h,L,W,H}, thump(v)
   constructor(c) { Object.assign(this, c); this.vx = this.vz = this.vy = 0; this.air = 0; this.low = false; this.st = STAND; this.t = 0; this.eye = 1.68; this.face = c.player.yaw; this.act = null; this.want = 0; this.coyote = 0; this.landT = 0; this.safe = null; this.bad = 0; this.sprinting = false; }
   get speed() { return Math.hypot(this.vx, this.vz); }
-  reset() { this.vx = this.vz = this.vy = 0; this.air = 0; this.act = null; this.want = 0; this.slide = 0; this.low = false; this.safe = null; this.st = STAND; this.landT = 0; this.face = this.player.yaw; }
+  reset() { this.hi = false; this.vx = this.vz = this.vy = 0; this.air = 0; this.act = null; this.want = 0; this.slide = 0; this.low = false; this.safe = null; this.st = STAND; this.landT = 0; this.face = this.player.yaw; }
   // what the thumbs and keys ask for, turned into this frame's step across the ground
   plan(dt, I) { const p = this.player, n = Math.hypot(I.f, I.r), m = Math.min(1, n), sy = Math.sin(p.yaw), cy = Math.cos(p.yaw), k = n > .02 ? 1 / n : 0, dx = (-sy * I.f + cy * I.r) * k, dz = (-cy * I.f - sy * I.r) * k; this.dir = n > .02 ? [dx, dz] : null; this.in = I; this.t += dt;
     if (I.crouch) { if (this.slide) { this.slide = 0; this.low = false; } else if (!this.low && this.speed > 4.6 && !this.air && !I.train) { this.slide = 1; this.st = SLIDE; const s = Math.max(this.speed, 7.6); this.vx *= s / this.speed; this.vz *= s / this.speed; this.low = true; } else this.low = !this.low; }
@@ -20,7 +20,7 @@ export class Mover {
   // after walls have had their say: lose the speed that went into them, then gravity and the ground
   after(dt, train) { const p = this.player, I = this.in; if (dt && !train) { const ax = (p.x - this.px) / dt, az = (p.z - this.pz) / dt, s = this.speed; if (s > .5 && Math.hypot(ax, az) < s * .97) { const q = Math.hypot(ax, az) < s * 1.05 ? 1 : 0; if (q) { this.vx += (ax - this.vx) * .55; this.vz += (az - this.vz) * .55; } } }
     if (train) { this.air = 0; this.vy = 0; this.st = this.low ? CROUCH : STAND; this.coyote = 0; return; }
-    let feet = this.feet(); const top = Math.max(this.roof(p.x, p.z, feet), Math.max(this.ground(p.x, p.z, feet), p.x < -900 ? 10.1 : -9)), drop = feet - top;
+    let feet = this.feet(); const top = Math.max(this.tops?.(p.x, p.z, feet) ?? -9, this.roof(p.x, p.z, feet), Math.max(this.ground(p.x, p.z, feet), p.x < -900 ? 10.1 : -9)), drop = feet - Math.max(top, this.tops?.(p.x, p.z, feet) ?? -9);
     if (!this.air && drop > .55) { this.air = 1; this.vy = 0; this.airT = 0; this.st = FALL; }
     if (this.air) { this.airT += dt; this.vy -= (this.vy > 0 ? 13.5 : 18) * dt; feet += this.vy * dt; this.coyote = Math.max(0, this.coyote - dt); if (this.vy <= 0 && feet <= top) { const v = -this.vy; feet = top; this.air = 0; this.vy = 0; this.landT = v > 3 ? Math.min(.34, v * .04) : 0; if (v > 3) this.thump?.(Math.min(.5, v * .04)); if (this.landT && this.speed < 1.2) this.st = LAND; } else if (this.vy < -1.5 && this.airT > .3) this.st = FALL; }
     else { this.coyote = .11; feet += drop > 0 ? Math.max(-drop, -Math.max(2.2, this.speed) * dt * 1.5 - drop * Math.min(1, dt * 12)) : -drop * Math.min(1, dt * 17); if (Math.abs(feet - top) < .002) feet = top; this.landT = Math.max(0, this.landT - dt); }

@@ -50,3 +50,8 @@ Plain JavaScript modules and three.js, no build step. `walk.js` is the main file
 - `STN` in `walk.js`: the station, its small things and the trains are not drawn when you are far away.
 - Puddles, cracks, tyre tracks, dirt and damp are in the `weather` shaders in `walk.js`. Phones get the shorter version.
 - `plots.js`: the two building sites by the Quay. `District.windows()` draws the eight shop window pictures; `WINDOWS` says which kind of shop gets which.
+
+- `jet.js` is the jetpack. `roofs.json` holds the height of every roof on a 1 m grid (quarter metre steps) and is only fetched the first time somebody flies or opens a match. If buildings change, it has to be made again. `tops(x, z)` reads it, `solid()` says what cannot be flown through, `wallTop()` tells bullets how high a wall really is.
+- `mover.hi` means "you took off and are not back on ordinary ground yet": roofs from the map count as floor and ground-level walls are ignored above 2.5 m.
+- Friends see the pack and flames through two more bits in `n`: 16 for the pack, 32 for flying. Fuel only runs down in matches (11 seconds, 4 to refill on the ground or a roof).
+- One on one is a third kind of match (`mode: 'duel'`): two people, or one and the computer. `m` also carries `g` (all or snipe) and `j` (jetpacks). `Combat.only` keeps both players to snipers. Aim help is never above Light in a duel, so phones and computers are fair.
