@@ -1429,6 +1429,132 @@
    "suspension": 0.6,
    "sound": "diesel"
   },
+  "ebike": {
+   "file": "ebike.glb",
+   "length": 1.76,
+   "width": 0.62,
+   "width_mirrors": 1.092,
+   "height": 0.663,
+   "lamps": {
+    "head": [
+     [
+      -0.421,
+      0.898,
+      0.005,
+      0.08,
+      0.06,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      0.774,
+      0.69,
+      0.004,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 4956,
+     "draw_calls": 5
+    },
+    "lod1": {
+     "triangles": 1018,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 693,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 204504,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r"
+    ]
+   },
+   "name": "E-bike",
+   "type": "bike",
+   "default_colour": "teal",
+   "wheelbase": 1.1,
+   "track": 0,
+   "wheel_radius": 0.33,
+   "front_axle_x": -0.57,
+   "rear_axle_x": 0.53,
+   "rider_eye": [
+    0.1,
+    1.62,
+    0.0
+   ],
+   "driver_eye": [
+    0.1,
+    1.62,
+    0.0
+   ],
+   "seat": [
+    0.282,
+    0.933,
+    0.0
+   ],
+   "seat_height": 0.9332957311149671,
+   "rider_hips": [
+    0.302,
+    1.023,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.217,
+     1.07,
+     0.295
+    ],
+    "right": [
+     -0.217,
+     1.07,
+     -0.295
+    ]
+   },
+   "feet": {
+    "left": [
+     0.215,
+     0.37,
+     0.135
+    ],
+    "right": [
+     -0.115,
+     0.37,
+     -0.135
+    ]
+   },
+   "torso_lean_deg": 10,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.6
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.65
+   ],
+   "park_lean": 0.1,
+   "max_lean": 0.55,
+   "mass": 28,
+   "top_speed": 11.5,
+   "accel_0_60": 28,
+   "steer_lock": 44,
+   "turning_circle": 3.0,
+   "suspension": 0.3,
+   "sound": "electric"
+  },
   "lorry_18t": {
    "file": "lorry_18t.glb",
    "length": 10.2,
