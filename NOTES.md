@@ -14,6 +14,8 @@ Plain JavaScript modules and three.js, no build step. `walk.js` is the main file
 | `map.js` | The little map. |
 | `shop.js` | Gun shop, ammunition, armour, cash machines, and all the prices. |
 | `quay.js` | Greenford Quay: shop fronts, square, car park, canal boats, and where people sit and stroll there. |
+| `tower.js` | Tillermans at the Quay: lobby, lift, roof terrace, and the rifle that stays on the roof. `at(u, v)` turns a place along the wall into map x and z. |
+| `match.js` | Blue against Orange: sides, score, computer players and how they think. |
 | `online.js` | Rooms, seeing friends, shared cars and trains, voice. |
 | `drive.js`, `roam.js`, `street.js`, `vehicles.js` | Driving, traffic, street furniture, vehicle models. |
 | `district.js`, `tiles.json`, `roads.json` | The wider map in 200 m tiles, and the roads traffic uses. |
@@ -35,3 +37,9 @@ Plain JavaScript modules and three.js, no build step. `walk.js` is the main file
 - `Life.clear` makes people step out of the way of your car, and more of them when you sound the horn. Over 15 mph they can be hit; under that they are only pushed aside.
 - `take()` in `walk.js` turns a car from the traffic into one you can drive. The traffic version is removed, so there is never a double.
 - Bikes are ordinary vehicles with `type: 'bike'`. The e-bike is built by `ebike.py`, which is our own design.
+
+- The lift is one car that moves between two sets of doors. Halfway through the ride `Tower.update` moves the car and you by 48 m; nothing outside can be seen, so it looks like one trip.
+- A wall can carry a seventh number, its real height. Walking uses the sixth, bullets use the seventh, so you can shoot over houses from the roof. `Quay.covers` lists awnings and umbrellas that stop a shot from above.
+- `Combat.lend([...])` gives guns for now without owning them (roof rifle, matches). `lend(null)` takes them back and restores the player's own rounds.
+- Matches: whoever opened the room runs the computer players, the clock and the score. Messages: `m` (score, sides, who the computer players are, once a second), `bots` (where they are, ten times a second), `side` (a friend asks to swap). Computer players live in `online.bots` and are drawn by the same code as friends.
+- While a match is on there are no passers-by, police or robberies (`Life.truce`).
