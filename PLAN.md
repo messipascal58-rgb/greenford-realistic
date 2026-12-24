@@ -1,0 +1,15 @@
+# Greenford: the sprint plan
+Each sprint ends with one release and one new thing the player can do. Tests are run before release, without asking the owner.
+
+| Sprint | What you can do at the end | Done |
+|---|---|---|
+| 1. Your first fare | Swap guns with a thumb, drive a taxi, earn money and keep it, stop robberies for £80 | 24 Dec |
+| 2. Buy your first gun | Gun shop at the Quay, guns you own, ammo, armour, cash machine, mini-map, deliveries | |
+| 3. A chase worth running from | Three wanted levels, one police car, losing the police, taking cars from traffic | |
+| 4. The road to the Quay | Better houses and more life between the station and the Quay, a gun shop you walk into, lighter files | |
+| 5. Fight your mates | Two teams, knockout match at the Quay, bots, scoreboard, cash run | |
+| 6. Finish the area | Wadham Gardens to Sudbury Hill, two races, shooting from the passenger seat, a bus route if taxis are fun | |
+
+Prices and pay: start with £1,000. A fare is £20 plus 8p a metre, tip up to 25%, less 5% a bump. Hornet £1,800, Breaker 12 £2,400, Kestrel £4,500, Longfield £6,000, armour £250. A first new gun should take 15 to 20 minutes.
+Left out for now: area control, extra guns, extra interiors, trading money between players.
+Emilio's side (Horsenden) is never touched.

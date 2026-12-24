@@ -1,0 +1,1 @@
+{"name": "Greenford", "short_name": "Greenford", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#1c2678", "theme_color": "#1c2678", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}

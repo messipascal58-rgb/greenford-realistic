@@ -8,6 +8,8 @@ Plain JavaScript modules and three.js, no build step. `walk.js` is the main file
 | `self.js` | Your character, which movement clip plays, the aiming twist, and the camera. |
 | `combat.js` | The five guns (`GUNS`), shooting, hits, health, knockouts, flashes and marks. `hold()` puts a gun in a hand, `pose()` sets the arms from `arms.json`. |
 | `life.js` | Police, teenagers, the dealer, robberies, spoken lines (`voices.mp3` cut up by `voices.json`), and people running from trouble. |
+| `jobs.js` | Money (saved as `gf-save` in this browser), taxi work, finding the way along `roads.json`, arrows and light beams. |
+| `wheel.js` | Changing gun: tap to swap, hold for the wheel. |
 | `quay.js` | Greenford Quay: shop fronts, square, car park, canal boats, and where people sit and stroll there. |
 | `online.js` | Rooms, seeing friends, shared cars and trains, voice. |
 | `drive.js`, `roam.js`, `street.js`, `vehicles.js` | Driving, traffic, street furniture, vehicle models. |
@@ -21,3 +23,8 @@ Plain JavaScript modules and three.js, no build step. `walk.js` is the main file
 - Phase 2 rules: nobody bleeds and nobody dies, people get back up. Teenagers cannot be hurt (`safe`). The dealer only talks to the player and never sells anything. Shop and gun names are made up.
 - Messages between friends: `shot` (seen and heard), `hit` (the person hit takes it off their own health), `ko`. Police, robbers and passers-by are separate on each person's screen.
 - Parked cars can be nudged (`Drive.shunt`), so a car boxed in at the kerb can still get out.
+
+- What gets built next, and why, is in `PLAN.md`.
+- Fares are paid into the bank. Being knocked out or arrested only costs cash you are carrying.
+- `drive.ram` decides what happens when a car hits someone. Teenagers and your own passenger are always moved clear, never hurt.
+- `#top` in the page holds every message in one column, so nothing sits on top of anything else. Put new messages there.
