@@ -43,3 +43,4 @@ Plain JavaScript modules and three.js, no build step. `walk.js` is the main file
 - `Combat.lend([...])` gives guns for now without owning them (roof rifle, matches). `lend(null)` takes them back and restores the player's own rounds.
 - Matches: whoever opened the room runs the computer players, the clock and the score. Messages: `m` (score, sides, who the computer players are, once a second), `bots` (where they are, ten times a second), `side` (a friend asks to swap). Computer players live in `online.bots` and are drawn by the same code as friends.
 - While a match is on there are no passers-by, police or robberies (`Life.truce`).
+- `Combat.help` is the aim help for thumbs and controllers. Level 2 locks on: the view turns exactly as fast as the person crosses in front of you, and lets go when the thumb pulls more than about 7 degrees away. Mouse aiming is never helped.

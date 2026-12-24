@@ -1,7 +1,7 @@
 // How you move on foot: walk, jog, sprint, crouch, slide, jump, fall, and going over walls and fences.
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), lerpA = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
 export const STAND = 0, CROUCH = 1, SLIDE = 2, JUMP = 3, FALL = 4, VAULT = 5, CLIMB = 6, LAND = 7;
-const SPEED = { jog: 3.7, sprint: 6.3, crouch: 1.75, aim: 2.0, train: 1.9 };
+const SPEED = { jog: 3.7, sprint: 6.3, crouch: 1.75, aim: 2.7, train: 1.9 };
 export class Mover {
   // c: player, segs, ground(x,z,from), feet() / setFeet(v), cars() -> {x,z,y,h,L,W,H}, thump(v)
   constructor(c) { Object.assign(this, c); this.vx = this.vz = this.vy = 0; this.air = 0; this.low = false; this.st = STAND; this.t = 0; this.eye = 1.68; this.face = c.player.yaw; this.act = null; this.want = 0; this.coyote = 0; this.landT = 0; this.safe = null; this.bad = 0; this.sprinting = false; }

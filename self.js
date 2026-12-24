@@ -1,6 +1,7 @@
 // Your own character, and the camera that follows it.
 import * as THREE from 'three';
 import { hold, pose, unpose } from './combat.js';
+import { TOUCH } from './controls.js';
 import { ride, off } from './bike.js';
 import { CROUCH, SLIDE, JUMP, FALL, VAULT, CLIMB, LAND } from './move.js';
 const lerpA = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k, damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), Y = new THREE.Vector3(0, 1, 0), _q = new THREE.Quaternion(), _p = new THREE.Quaternion(), _v = new THREE.Vector3();
@@ -27,9 +28,9 @@ export class Self {
     const f0 = this.yaw; this.yaw = M.face; const up = S.aim || S.face, C = this.combat; const [a, back] = up ? strafe(M.face, M.vx, M.vz) : [0, false]; this.off = damp(this.off, a, 14, dt); this.back = back; const w = dt ? wrap(this.yaw - f0) / dt : 0; this.lean = damp(this.lean, S.T || M.act ? 0 : Math.max(-.16, Math.min(.16, w * this.v * .012)), 8, dt);
     R.position.set(S.x, S.T ? 10.1 : S.feet, S.z); R.rotation.set(-this.lean, this.yaw + this.off + Math.PI / 2, 0, 'YXZ'); const ko = !!C?.down, wp = C && this.arms && !ko ? C.w : 0; hold(b, wp); if (ko && !this.ko) { b.play('down', .1); b.clip = 'down'; } this.ko = ko; if (show) { if (!ko) { b.over = M.act?.T; gait(b, this.v, M.st, back); } off(b); untwist(b); unpose(b); b.mixer.update(dt); if (ko) return; b.rec = C?.rec || 0; if (wp && !M.act) pose(b, this.arms, up && !C.loadT ? 1 : 0); if (up || Math.abs(this.off) > .02) { R.updateMatrixWorld(true); twist(b, -this.off, up ? S.pitch * (wp ? 1 : .6) : 0); } } }
   // the camera: behind you, over the shoulder when aiming, and always on your side of a wall
-  camera(cam, S, dt) { const M = S.mv, d = dt || 1; this.az = damp(this.az, S.aim ? 1 : 0, 13, d); const A = this.az, fov = 62 + (M.sprinting && M.speed > 5 ? 4 : 0) * (1 - A) - (62 - (S.fov || 46)) * A; this.fv = damp(this.fv || 62, fov, 9, d); if (Math.abs(cam.fov - this.fv) > .05) { cam.fov = this.fv; cam.updateProjectionMatrix(); }
+  camera(cam, S, dt) { const M = S.mv, d = dt || 1; this.az = damp(this.az, S.aim ? 1 : 0, 13, d); const A = this.az, fov = 62 + (M.sprinting && M.speed > 5 ? 4 : 0) * (1 - A) - (62 - (TOUCH ? Math.max(54, S.fov || 46) : S.fov || 46)) * A; this.fv = damp(this.fv || 62, fov, 9, d); if (Math.abs(cam.fov - this.fv) > .05) { cam.fov = this.fv; cam.updateProjectionMatrix(); }
     const c = Math.cos(S.pitch), f = [-Math.sin(S.yaw) * c, Math.sin(S.pitch), -Math.cos(S.yaw) * c], x0 = S.x, z0 = S.z; if (this.cy === undefined || Math.abs(this.cy - S.feet) > 2.5) this.cy = S.feet; this.cy = damp(this.cy, S.feet, M.air || M.act ? 16 : 9, d); this.eh = damp(this.eh ?? 1.55, M.slide ? .95 : M.low ? 1.12 : 1.55, 9, d);
-    const y0 = this.cy + this.eh, mix = (a, b) => a + (b - a) * A, D = mix(S.T ? 1.7 : S.low ? 1.7 : cam.aspect < 1 ? 3.6 : 3, S.T ? 1 : 1.35), side = mix(S.T ? .12 : .36, S.T ? .3 : .52), sx = Math.cos(S.yaw), sz = -Math.sin(S.yaw);
+    const y0 = this.cy + this.eh, mix = (a, b) => a + (b - a) * A, D = mix(S.T ? 1.7 : S.low ? 1.7 : cam.aspect < 1 ? 3.6 : 3, S.T ? 1 : S.low ? 1.35 : TOUCH ? 2 : 1.5), side = mix(S.T ? .12 : .36, S.T ? .3 : .52), sx = Math.cos(S.yaw), sz = -Math.sin(S.yaw);
     let dx = sx * side - f[0] * D, dy = -f[1] * D + mix(.1, .06), dz = sz * side - f[2] * D; if (S.low) dy = Math.min(dy, .75); let k = 1;
     if (S.T) { const T = S.T, s = Math.sin(T.h), C = Math.cos(T.h), lz = dx * s + dz * C, p = S.p[1]; if (lz > 0) k = Math.min(k, Math.max(.02, (1.12 - p) / lz)); else if (lz < 0) k = Math.min(k, Math.max(.02, (-1.12 - p) / lz)); dy = Math.min(dy, .42); }
     else { k = Math.min(this.ray(x0, y0, z0, dx, dy, dz), this.ray(x0, y0, z0, dx + sx * .16, dy, dz + sz * .16), this.ray(x0, y0, z0, dx - sx * .16, dy, dz - sz * .16)); }
