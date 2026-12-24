@@ -44,3 +44,8 @@ Plain JavaScript modules and three.js, no build step. `walk.js` is the main file
 - Matches: whoever opened the room runs the computer players, the clock and the score. Messages: `m` (score, sides, who the computer players are, once a second), `bots` (where they are, ten times a second), `side` (a friend asks to swap). Computer players live in `online.bots` and are drawn by the same code as friends.
 - While a match is on there are no passers-by, police or robberies (`Life.truce`).
 - `Combat.help` is the aim help for thumbs and controllers. Level 2 locks on: the view turns exactly as fast as the person crosses in front of you, and lets go when the thumb pulls more than about 7 degrees away. Mouse aiming is never helped.
+- `quayblocks.js` draws the tall Quay blocks (cream brick tower and wings, dark brown blocks). The pier spacing also lives in `tower.js`: change both together.
+- `landscape.js` is the ground of the Quay: granite paving, canal path, seating steps, planting, water jets, steel screen, water. Every texture is drawn in code.
+- Phones now build the near-detail version of the two closest map squares (`District.update`). It used to be computer only, so houses had no doors on a phone.
+- `STN` in `walk.js`: the station, its small things and the trains are not drawn when you are far away.
+- Puddles, cracks, tyre tracks, dirt and damp are in the `weather` shaders in `walk.js`. Phones get the shorter version.
