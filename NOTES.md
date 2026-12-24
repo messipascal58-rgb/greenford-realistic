@@ -49,3 +49,4 @@ Plain JavaScript modules and three.js, no build step. `walk.js` is the main file
 - Phones now build the near-detail version of the two closest map squares (`District.update`). It used to be computer only, so houses had no doors on a phone.
 - `STN` in `walk.js`: the station, its small things and the trains are not drawn when you are far away.
 - Puddles, cracks, tyre tracks, dirt and damp are in the `weather` shaders in `walk.js`. Phones get the shorter version.
+- `plots.js`: the two building sites by the Quay. `District.windows()` draws the eight shop window pictures; `WINDOWS` says which kind of shop gets which.

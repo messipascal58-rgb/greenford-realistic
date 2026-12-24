@@ -7,6 +7,7 @@ Each sprint ends with one release and one new thing the player can do. Tests are
 | 2. Buy your first gun | Gun shop at the Quay, guns you own, ammo, armour, cash machine, mini-map, deliveries, bikes, taking cars from traffic, better shooting | 24 Dec |
 | 3. Up on the roof, and fight your mates | Go inside at the Quay, lift, roof, sniper rifle with zoom, Blue against Orange with friends and computer players | 24 Dec |
 | 3b. The real Quay | Buildings, square and canal matched to photos, worn roads, puddles, dirty walls, full house detail on phones | 24 Dec |
+| 3c. Shops, houses, building sites | Goods in the parade shop windows, varied house fronts, solar panels, two building sites with a crane | 24 Dec |
 | 4. A chase worth running from | Three wanted levels, one police car, losing the police | |
 | 5. The road to the Quay | Better houses and more life between the station and the Quay, a gun shop you walk into, lighter files, cash run match | |
 | 6. Finish the area | Wadham Gardens to Sudbury Hill, two races, shooting from the passenger seat, a bus route if taxis are fun | |
