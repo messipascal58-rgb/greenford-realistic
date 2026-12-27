@@ -399,3 +399,93 @@ ARENA  arena() / arenaOff(), text in READY.txt.
 TESTS  space/t4/*.json with run.sh (PRE=, DESK=1), sheet.py puts pictures together, node space/mp4.mjs two players.
 WEAK   landing about 195 draws (town seen from the air needs about 95 of them); nobody but you and friends wears the suit outside.
        node space/ui.mjs = the real frame loop, no forced classes: buttons before, in and after a space fight and a trip (pictures w_ui_*.jpg)
+
+ROUND 5 (27 Dec night), replaces earlier text on these:
+THE AIRCRAFT (craft.js) - how it works
+Apply: python3 craft/patch.py <site>  (copies craft.js, touches nothing else). No model files or pictures: everything is built in code, 92 KB (30 KB zipped).
+Names (ours): Nightjar (jet), Zipwing (stunt), Brackwing (heli), Merivale (exec).
+
+USE
+ await loadCraft('jet', { weather, lite, packed })   weather() from walk.js is needed; about 0.3-1 s of small steps, then kept. Call it early (near the airfield), import('./craft.js') only then.
+ const c = makeCraft('jet', { scheme: 'blue' }); scene.add(c.root); each frame c.set({ ... }, dt); c.far(0|1|2); c.dispose()
+ set() keeps old values for what you leave out. Stick, flaps, brake, burner, throttle, gun, vapour and smoke are eased here; gear, canopy, rotor, damage, missiles go in as given, so move those yourself.
+ Signs: pitch + = nose up, roll + = right wing down, yaw + = nose right. Left wing = +Z. gunYaw turns about +y, gunPitch + = the barrel dips (radians). Extra: wheels = turned angle (jet and exec), c.bones = every moving part by name.
+ heading as for cars: forward = local -X. root.rotation.order 'YXZ': y = heading, z = pitch (negative = nose up), x = bank (negative = right wing down).
+ canopy: jet and stunt lift the canopy, heli opens the left front door, exec lets down the stairs. The right door of the heli does not open.
+ pilot: false hides the pilot (and the second one in exec): needed for a camera at spec.eye. heli.guns is for gunYaw = gunPitch = 0; turn it about (-3.1, .7, 0).
+ damage: soot from 0, black smoke from about .36. rotor over .85: blades give way to the blur disc.
+ smoke is a 9 m plume fixed to the aircraft, vapour 7 m. A trail that stays in the air has to be made by the flying code.
+ makeMissile() -> { root, set({ burn }, dt), dispose }, front -X, 2.7 m. makeChute(colour) -> { root, set(open, dt), dispose }, origin at the shoulders. Both need loadCraft(any) first (for weather). The chute is one shared shape: the first colour asked for stays.
+
+INSIDE
+ Fus = fuselage: section table along x with humps melted on. Wing = straight sections, real aerofoil, surfaces cut at the hinge. Build.grid notes a job; run() does the jobs in small steps. Because of that, read B.mir / B.b before a closure, not inside it.
+ One skinned mesh for all opaque parts (each part a bone), one for glass, one for flames/smoke/blur discs. Far levels: one skinned mesh.
+ Shared 512 picture: a quarter each; red/green = distance to panel lines, blue/alpha = distance to the colour areas (ART), so edges stay sharp. Colours in PAINTS. Colour, shine, metal, varnish, glow are per corner (pc, rm).
+ Bones scaled to almost nothing = hidden (missiles, pilot, wheels, blades).
+ Keep pow() in the effects shader away from negative numbers: that once blacked out the whole picture through the bloom.
+
+NUMBERS (test browser, phone setting)
+ triangles near/mid/far: jet 17.0k/3.4k/522, stunt 10.9k/2.0k/246, heli 9.6k/1.6k/244, exec 15.5k/2.8k/490 (a near one is drawn once more for its shadow).
+ draw calls near: 4 at most on the ground with shadow; mid and far 3 or fewer with shadow and effects. set(): under .03 ms. makeCraft: under 1 ms. 12 made and thrown away: nothing left behind.
+ longest single building step 4 to 18 ms on this busy 2-core machine without a GPU; aim was 6.
+ Suggested levels: 0 for your own and within about 25 m, 1 to 90 m, 2 beyond.
+ Not measured on a real iPhone. First makeCraft of a session compiles one shader: show it once at the airfield before flying.
+
+TESTS: craft/mksite.sh makes site_k; craft/t/jobs.py + t/go.sh (MOB=1 = phone). cp craft.js t/craft.mjs && node t/count.mjs counts triangles. Pictures: pics/.
+
+ROUND 4: FLYING (27 Dec evening)
+fly2/fly.js class Sky: how it flies, camera, sound calls, messages. craft/airfx.js: Trails, Clouds, Wind, Hum (engines). craft/airplay.js class Play: lesson, rings (COURSES), crates (DROPS), landing and low flying scores, the small plane on its circuit. fly2/patch.py copies both from ../craft and holds all buttons and CSS.
+Feel: per kind in flybits S: rr/pr = how fast roll and pitch answer, grip = how soon the path follows the nose, lag/tilt = camera, trick = speed of a roll (flick the thumb twice sideways). feel() = small visible movements only (A.vq, A.hv). The camera carries its own 'up' round with the nose, so loops never snap.
+Go from a stand rolls to the runway by itself (toRunway); any real thumb movement takes over. Brake held about a second leads to the runway from up to 4 km (approach, line); low and slow over open ground it lands there instead.
+Seat view: instruments are one mesh (makeCraft().gauges); the camera's near plane is .3 there (below.near).
+Friend rides along: Sky.enter with s.pas; sent as f[7] = 9. f[4] bits: 1 fire 2 burner 4 gear 8 wing vapour, 16-64 smoke colour.
+New aircraft 'prop' (Hobnail). Pictures of five aircraft and more need a second 512 picture (picture(kind)); a sixth to eighth fit in it.
+In shaders that draw see-through things: tone map the colour first, multiply by alpha after (airfx END), or everything thin turns white on the phone.
+Tests: craft/t/fl.sh f1|f3|f4|f5|f8|fa [844x390|393x712] on site_4f; craft/t/mp.sh two players. window.fly(sec) runs flying and camera only, very fast; 'smooth' in f8 gives the largest change between two frames.
+
+SECOND PASS: play.ease() = slows by itself for a tight ring; A.auto = seconds landed by the helper (costs points); walk.js: street furniture and small station materials rest while air.thin (added in fly2/patch.py). Gold times = COURSES.gold.
+
+ROUND 5: skin.js = stencils, wear, HUD glass. EXTRA[kind] = close-up parts (level 0 only). LAMPS = lights. New kind 'space' (Perihelion): rocket(), hand(), back() in fly2/fly.js; High (black sky, stars, Earth curve) in airfx.js.
+Sea = cloud sea at 640 m, Glare, Cone + boomNow. airplay.js gate() = guided flight under the flyover, trick() = loop and roll money. Tests: craft/t/go5.sh b2 b3 b4 c1 g1 g3 k1 z2 sp1 (one browser, /tmp/heavy.lock).
+fly2/battle.js was changed in two wraps in fx() (sky3, trail): no trails in space.
+
+space/ : Greenford Space Centre, the rocket, Greenford Station in orbit, the Moon base (27 Dec evening)
+APPLY  python3 space/patch.py <site>   last of all (after cars, air, craft, fly2; before pack and stamp). Adds 5 files, small hooks in walk.js, one word in self.js (walls with .see let the camera look through glass), roof heights, a credit line.
+FILES  space.js  class Space: what you are doing (st), flight, cameras, buttons, sound, friends, going away and coming back
+       site.js   the ground site (Oldfield Recreation Ground, x 33..157 z 124..253), booster, ship, tower, control room, its walls and heights
+       hull.js   Geo (shape builder), hull() = the one material with its own light, glass(), flame(), Smoke
+       orbit.js  Heavens (stars, sun, Earth, Moon), Station, Moon, pod, buggy, helmet. Loaded with import('./orbit.js') when you come within 75 m of the centre (or join a friend up there)
+       orbitpics.js  four small pictures inside the code (40 KB), made by src/bake.py. Coasts: Natural Earth, public domain
+PLACES station (6000,400,0), Moon base (6000,300,6000); the Moon you fly to is a drawn ball at BALL. y over 120 also makes walk.js rest the town (air.high).
+STATES st: lift, seat, count, climb, high, fly, dock, undock, toMoon, mland, lunar, home, down, pod, buggy; null = on foot. Each has a step s_<name>. on = seated, away (area = station | moon) = off the Earth.
+AWAY   enter() keeps fog, sky, light and lens and hides all of Greenford; leave() puts it back. getOut() in walk.js calls leave(), so every menu place, match, sky fight or train brings you home properly. Being knocked out up there puts you back in the station.
+REST   hooks() wraps update() of life, police, jobs, job, map, below, and sound.run, so nothing else had to be patched. If one of those is made again later, wrap it again.
+FRIENDS on foot: the ordinary message. In a seat: m 5, k 0 rocket 1 ship 2 pod 3 buggy, r g w = turns (half turns for g and w), v = fire.
+TESTS  bash space/go.sh (builds site_sp), bash space/run.sh space/t/f.json (whole tour), t/p.json portrait, t/h.json cost, t/d2.json desktop (DESK=1), node space/mp.mjs (two players, sound on).
+
+ROUND 4
+FILES  play.js  class Centre extends Space (walk.js imports this one): screens, launch to watch (demo), crew, shared rocket, rings, race, rocks, suits, spacewalk, thinning.   far.js  shape of the Moon ground, cave, crater, lander, garage, gates, ramps, jump pads, asteroids and rings.
+STATES new: eva (outside with the pack), float (no-gravity room). late(dt) runs after me.update: put the body there, not in step().
+FRIENDS own message t 'spc', a: ride | off | in | demo | lap (online.got is wrapped). Get in while the pilot sits or in the first 3.4 s of the count. If the pilot goes, the rider flies on.
+DEMO   an empty rocket goes up by itself 75 s after you come, then every 290 s, or from the prompt at the viewing place.
+COST   slim(1|2) puts small parts of the town on layer 1 while you ride; rebuilt every 90 frames because more comes in late. mute() takes clouds, wind and late trees off all layers while away (others switch them on again each frame).
+MOON   gravity hook in space.js (M.vy): walk.js takes 13.5 going up and 18 going down; the hook gives back all but a sixth without ever holding vy at 0.
+ARENA  arena() / arenaOff(), text in READY.txt.
+TESTS  space/t4/*.json with run.sh (PRE=, DESK=1), sheet.py puts pictures together, node space/mp4.mjs two players.
+WEAK   landing about 195 draws (town seen from the air needs about 95 of them); nobody but you and friends wears the suit outside.
+       node space/ui.mjs = the real frame loop, no forced classes: buttons before, in and after a space fight and a trip (pictures w_ui_*.jpg)
+
+ROUND 5
+FILES  pilot.js  class Pilot extends Centre: flying the rocket by hand, capsule, steered way home, landing by hand, the spaceplane (catch).
+       colony.js the town in orbit: geometry, painted ground, signs, walls, trams, outside view. Built after the station, in slices (longest about 30 ms here).
+       town.js   class Colony extends Pilot (walk.js imports this one): shops, jobs, carts, tram, flat, football, building fund, Moon homes, friends there.
+       clash.py  space/clash.py space.js play.js pilot.js town.js lists names a later class shares with an earlier one. RUN IT after adding fields (all four are one object).
+RING   everything is FLAT: x = C0.x + u (0..440, round), z = C0.z + v. hull(), glass() and water() roll it up in the shader (hull.js BEND, U.bend = middle x, ground y, radius, on). Ordinary bodies are rolled by bend(). The middle is always you, so walking, walls and driving stay flat. Walls are laid out three times so the seam does not matter; hold() moves you back by one lap.
+SKY    the town turns: heavens() turns stars, Earth and Moon by where you are plus time. The Earth has its own sun (sunE).
+STATES solo (pad to clouds), orb (to orbit), lost, caps (parachute), land, cart, tram. alias() lends them the old states' camera, sound and network form.
+HELP   the first two flights help more (gf-solo); after that it can go wrong: strain, line, late stage, overspeed -> capsule.
+SAVED  gf-colony parts built, gf-suit, gf-suits, gf-cartup, gf-solo, gf-town. Each part pays 15 every town morning (10 minutes: 7 day, 3 night).
+ONLINE k 6 = cart (n 4 = on the tram, not drawn); ride messages carry e = first stage gone. Friends see each other in the town; parts built, ball and other carts are each player's own.
+SIGNS  sheet cells: s_<name> is the sign, <name> the picture in the window.
+TESTS  space/t5/*.json (a climb, b capsule+landing, c d n q town, e jobs, m Moon, p spaceplane), ui2.mjs real touches, trip.json + ui3.mjs the whole spaceplane trip, mp5.mjs two players.
+

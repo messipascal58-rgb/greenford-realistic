@@ -25,7 +25,7 @@ export class Battle {
     // a friend who was shot down stays away until he says he is back
     wrap('friend', (o, p, s, x, y, z, dt) => { const a = p.sky; if (a?.out) { a.p.set(x, y, z); a.dead = 1; return; } o(p, s, x, y, z, dt); if (p.sky) { p.sky.hpk = clamp((s.f?.[5] ?? 100) / (S[p.sky.kind]?.hp || 100), 0, 1); this.smoking(p.sky, 1 - p.sky.hpk, dt); } });
     // no clouds and no wind up there, and the engines leave blue ribbons
-    if (this.sky3) wrap('sky3', (o, dt) => { if (!up()) return o(dt); this.trails.update(dt); this.trails.tidy(); }); if (this.trail) wrap('trail', (o, id, a, q) => { if (!up()) return o(id, a, q); for (const k of [-4.75, 4.75]) this.trails.put(id + k, B1.copy(a.p).addScaledVector(a.r || B2.crossVectors(a.f, Y), k).addScaledVector(a.f, -3.4), .75, 4); });
+    if (this.sky3) wrap('sky3', (o, dt) => { o(dt); }); if (this.trail) wrap('trail', (o, id, a, q) => { if (!up()) o(id, a, q); });
     // Leave asks twice in a fight; in space the ordinary button would be answered by the space centre
     wrap('out', o => { if (this.game) { if (this.t < (this.lv_ || 0)) { this.lv_ = 0; return this.leaveFight(); } this.lv_ = this.t + 3; return this.note('Tap Leave again to leave the fight'); } if (up()) { $('skr').hidden = true; return this.down(); } o(); }); if (this.ctl?.car) { const c = this.ctl.car; this.ctl.car = (...a) => this.on && up() ? this.out() : c(...a); }
     const b = $('bSpc'); if (b) { b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('hot'); this.ctl.edge.spc = 1; }); for (const n of ['pointerup', 'pointercancel']) b.addEventListener(n, () => b.classList.remove('hot')); }
