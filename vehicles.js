@@ -3,7 +3,7 @@ import * as THREE from 'three';
 //   const V = await loadVehicles(packed, { base: 'vehicles/', onMaterial: m => weather(m, 'plain'), env });
 //   const car = await V.spawn('car_hatch', 'carblue'); scene.add(car.root); car.steer(.3); car.door(1)
 //   const fleet = new Fleet(V, { scene }); const h = await fleet.add('car_suv', 'cargrey'); fleet.move(h, x, y, z, heading, { spin, steer, brake }); fleet.update(camera)
-export const COLOURS = { carblue: [.02, .07, .26], carsilver: [.42, .43, .44], cargrey: [.09, .10, .115], carred: [.30, .015, .02], carwhite: [.72, .72, .70], carblack: [.012, .013, .016], green: [.03, .10, .07], navy: [.02, .035, .10], busred: [.42, .012, .012], cream: [.62, .56, .42], orange: [.62, .17, .02], teal: [.02, .16, .17] };
+export const COLOURS = { carblue: [.02, .07, .26], carsilver: [.42, .43, .44], cargrey: [.09, .10, .115], carred: [.30, .015, .02], carwhite: [.72, .72, .70], carblack: [.012, .013, .016], green: [.03, .10, .07], navy: [.02, .035, .10], busred: [.42, .012, .012], cream: [.62, .56, .42], orange: [.62, .17, .02], teal: [.02, .16, .17], lime: [.22, .46, .02], yellow: [.68, .44, .01], purple: [.10, .015, .22], electric: [.01, .10, .55], gunmetal: [.045, .05, .055], champagne: [.40, .33, .22] };
 const RATIO = 13; // steering wheel turns per road-wheel turn
 const rgb = c => Array.isArray(c) ? c : COLOURS[c] || new THREE.Color(c ?? 0x555a60).toArray();
 const flat = g => { // plain (not interleaved) copies, so geometries can share one batch

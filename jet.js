@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { onRoof, ROOF } from './tower.js';
 import { FALL, STAND } from './move.js';
-const $ = s => document.getElementById(s), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), TOP = 75;
+const $ = s => document.getElementById(s), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), TOP = 150;
 let R = null, asked = null;
 export const roofs = () => asked ||= fetch('roofs.json').then(r => r.json()).then(async j => { const q = Uint8Array.from(atob(j.d), c => c.charCodeAt(0)); R = { ...j, a: new Uint8Array(await new Response(new Blob([q]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) }; }).catch(e => { asked = null; console.warn(e); });
 const cell = (i, k) => i < 0 || k < 0 || i >= R.w || k >= R.h ? 0 : R.a[k * R.w + i] / 4;
