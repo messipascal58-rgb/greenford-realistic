@@ -151,3 +151,8 @@ Left out, not proven: a lock to an even 30 fps when the phone swings between 30 
 - Phones use one shine number per surface (SHINE in walk.js) and never load the *_r.jpg pictures.
 - Trains load just after the game opens (trainsP).
 - Settings > Test this phone times the picture with one thing left out at a time (speedTest in lean.js).
+
+
+# Flicker fix (27 Dec)
+
+Phone shadows (lean.js): cars and people are drawn into the shadow picture EVERY frame, also while the still shadows are being redrawn (that now happens in a spare picture, swapped in when whole). Do not go back to every second frame: at speed the light on the player and the car then flickers, which looks like shaking. Picture size (lean.pace) now steps down when more than 14% of frames are late, and stops trying for a minute if that did not help.
