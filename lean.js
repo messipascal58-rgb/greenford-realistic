@@ -140,10 +140,10 @@ export async function speedTest({ renderer: R, scene, cam, draw, setRatio, say, 
   const time = async () => { for (let i = 0; i < 3; i++) { shot(); await nap(20); } const A = [], B = []; for (let i = 0; i < 15; i++) { const [a, b] = shot(); A.push(a); B.push(b); if (i % 3 === 2) await nap(0); } return [med(A), med(B)]; };
   const mats = new Set(); scene.traverseVisible(o => { if (o.isMesh) for (const m of [].concat(o.material)) mats.add(m); });
   const swap = (k, v) => { const L = []; for (const m of mats) if (m[k] !== undefined && m[k] !== v) { L.push([m, m[k]]); m[k] = v; m.needsUpdate = true; } return () => { for (const [m, w] of L) { m[k] = w; m.needsUpdate = true; } }; };
-  const T = [], go = async (name, on) => { say(`Testing: ${name}…`); await nap(30); const off = on?.(); await nap(30); const t = await time(); off?.(); T.push([name, ...t]); };
+  const T = [], go = async (name, on) => { say(`Testing: ${name}…`); await nap(30); const c = on ? (await time())[1] : 0, off = on?.(); await nap(30); const t = await time(); off?.(); T.push([name, t[0], t[1], c]); };
   { const L = []; for (let i = 0; i < 12; i++) { const a = performance.now(); draw(1 / 60); L.push(performance.now() - a); await nap(8); } T.push(['whole frame, thinking', med(L), 0]); }
   setRatio(2); draw(1 / 60); { const L = []; for (let i = 0; i < 12; i++) { const a = performance.now(); draw(1 / 60); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); L.push(performance.now() - a); await nap(8); } T.push(['whole frame at 2x', 0, med(L)]); }
-  R.shadowMap.render = () => {};
+  R.shadowMap.render = () => {}; for (const e = performance.now() + 2500; performance.now() < e;) { shot(); await nap(0); }
   await go('picture only'); await go('no shadows', () => { const L = []; scene.traverse(o => { if (o.receiveShadow) { L.push(o); o.receiveShadow = false; } }); return () => { for (const o of L) o.receiveShadow = true; }; });
   await go('no sky light', () => { const e = scene.environment; scene.environment = null; return () => { scene.environment = e; }; });
   await go('no bumps', () => swap('normalMap', null));
@@ -152,4 +152,4 @@ export async function speedTest({ renderer: R, scene, cam, draw, setRatio, say, 
   await go('no glass', () => { const L = []; scene.traverse(o => { if (o.isMesh && o.visible && [].concat(o.material).some(m => m.transparent)) { L.push(o); o.visible = false; } }); return () => { for (const o of L) o.visible = true; }; });
   await go('flat colours', () => { const m = scene.overrideMaterial = new THREE.MeshBasicMaterial({ color: 0x889988 }); return () => { scene.overrideMaterial = null; m.dispose(); }; });
   setRatio(1); await go('picture at 1x'); R.shadowMap.render = shade;
-  const text = T.map(([n, a, b]) => `${n}: ${(b || a).toFixed(1)}`).join('\n'); say(`${text}\n(milliseconds, ${innerWidth}×${innerHeight}, ${version()})\nSend me a screenshot of this, then reload the page.`); return T; }
+  const text = T.map(([n, a, b, c]) => `${n}: ${(b || a).toFixed(1)}${c ? ` (saves ${(c - b).toFixed(1)})` : ''}`).join('\n'); say(`${text}\n(milliseconds, ${innerWidth}×${innerHeight}, ${version()})\nSend me a screenshot of this, then reload the page.`); return T; }
