@@ -55,3 +55,28 @@ Plain JavaScript modules and three.js, no build step. `walk.js` is the main file
 - `mover.hi` means "you took off and are not back on ordinary ground yet": roofs from the map count as floor and ground-level walls are ignored above 2.5 m.
 - Friends see the pack and flames through two more bits in `n`: 16 for the pack, 32 for flying. Fuel only runs down in matches (11 seconds, 4 to refill on the ground or a roof).
 - One on one is a third kind of match (`mode: 'duel'`): two people, or one and the computer. `m` also carries `g` (all or snipe) and `j` (jetpacks). `Combat.only` keeps both players to snipers. Aim help is never above Light in a duel, so phones and computers are fair.
+
+- Map squares are built in slices (`District.making`, `work`): a few milliseconds a frame, worked out about three seconds ahead of where you are going, and handed to the graphics chip one piece per frame. Anything slow added to a square needs a `yield`.
+- `inside.js`: every open shop can be entered. The room is built in place, only while you are in it, from `rooms3d.json`. That file and the window pictures (`rooms.webp`, `rooms_depth.png`, `s_rooms.webp`) are made together from one description of each shop, so the view through the glass matches the inside. Shops in the parades come from `District.shopsOf`.
+- While you are inside, walking and the camera use only that room's walls (`Inside.segs`) and `ground()` gives the shop floor. A wanted player gets followed in after 11 seconds.
+- Pointing a gun at whoever is on the till gets you the takings, once per shop every ten minutes, and the police.
+- Voice: `Online.call()` switches your microphone on and rings the others (`call` message). Phones refuse to play sound without a tap, so `letOut` tries the ordinary player, then the game's own sound, and swaps back on the next tap. Dropped lines are tried again every few seconds.
+
+- `canal.js` is the canal: one strip of water from end to end (`LINE`, `BANKA`, `BANKB`, made from the map by `water/bake.py`), swimming, and eight narrowboats. The water shader works out reflections from the sky picture and the height of what stands on each bank, so nothing is drawn twice. Ponds use the same material.
+- `canal.level()` makes the canal 2 m deep in `ground()`, except from above on a bridge. Bank walls carry `bank = 1`: they still stop passers-by, police and the computer players, but not you, your car, the camera or bullets.
+- Swimming starts when your feet drop below the water. `way()` finds the nearest free spot of bank or deck, and looks further along if the first is blocked, so there is always a way out. A car that goes in sinks for two seconds and goes back to where you got into it.
+- Boats are not in `drive.cars`. `Canal.hook()` wraps `Drive.near/enter/step/leave/camera` so the same button and controls work. Every player has the same eight boats (`boat0` to `boat7`), so a friend's boat just moves yours. You can ride on the roof while somebody else steers.
+- New bit in the online `n`: 64 means swimming. `y` may now go down to -3.
+
+Roads and pavements (roads/patch.py, runs after shops/smooth.py; changes walk.js and district.js only, no new files)
+- The tarmac picture is laid twice, the second time at world size and turned 37 degrees, so cracks do not repeat along a road (ROAD in walk.js).
+- Painted ground things live in the plain "blocks" mesh and are told apart in the shader by their exact red value (PAINT in walk.js): KERB .3111 gets a joint every 0.915 m, LINE / YLINE .6211 are worn, BLIS .4321 has crossing blisters. Keep those numbers the same in district.js and walk.js, and do not use them for anything else.
+- Kerb tops have normals leaning slightly to the road. That tells the shader which way the stone runs.
+- `District.slow` paints SLOW in a lane, only where the pavement is on the driver's left.
+- Trees standing in paving get a soil pit; signals get blister paving; grit bins are the right size.
+- Everything stays in meshes that existed before, so draw calls do not go up.
+- `police.js` is the wanted system. Five stars: 1 officers on foot, 2 a police car, 3 two cars, roadblocks and guns, 4 a helicopter, 5 a marksman in it and a spotter plane. `crime(x, z, kind, who)` adds up in `p` (0 to 5.95); stars are the whole number. `life.heat` still means "wanted, above 0"; setting it to 0 from anywhere clears the stars. Also `life.stars`, `life.cool(n)` and `life.forget()`.
+- Police are separate on each player's screen, and off during matches, on trains and while knocked out.
+- Losing them: nobody sees you for 3 seconds, stars flash, then drop one at a time (about 11 to 16 seconds each), slower inside the blue circle on the map, slower still if you are high in the air. Sight lines use `roofs.json`, so buildings, bridges and shops hide you. Changing cars out of sight drops a star and hides you until they get close. A respray (two bays, `BAYS`), a barber, new clothes or paying the fine at a cash machine clears everything, but not while they are watching.
+- Police cars are ordinary estate cars from the fleet with stripes and lamps added in two draws. They use `Jobs.way` for the route and `Drive.solve` for bumps; `law: 1` stops them knocking people over.
+- The helicopter stays above every roof under and ahead of it, never above 92 m. About fifteen pistol shots drive it off for 40 seconds.
