@@ -20,3 +20,4 @@ Emilio's side (Horsenden) is never touched.
 
 | Smoothness round, 27 Dec | live | About a quarter of the drawing work per worst frame, even motion for walking, driving and flying, things prepared before they are seen, traffic recovers from failed downloads, police freeze fixed |
 | Quicker opening, 27 Dec | live | About 40% less to download before you can play, files kept between visits, a speed test in Settings |
+| Streets, the A40 and The Job, 27 Dec | live | Real house fronts at every distance, Western Avenue with the flyover, lorries to stop and rob, three jobs alone or with friends |

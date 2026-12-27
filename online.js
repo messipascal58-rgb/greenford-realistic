@@ -58,6 +58,7 @@ export class Online {
     if (d.t === 'full') { this.peer && this.stop('That room is full.'); return; }
     if (d.t === 'room' && !this.host) { this.setClock(num(d.c, 0, 1e7)); this.wasClock = this.clock(); for (const [i, p] of (d.who || []).slice(0, MAX)) this.in(i, p, true); for (const [u, e] of Object.entries(d.log || {})) { if (this.log[u] && this.log[u].by !== this.id) delete this.log[u]; this.car(u, e); } this.near = 1; return; }
     if (d.t === 'in' && !this.host) return this.in(from, d); if (d.t === 'out' && !this.host) return this.out(from);
+    if (d.t === 'job') { this.heist?.got(from, d); if (this.host) this.send({ ...d, i: from }, from); return; }
     if (d.t === 'm' || d.t === 'bots' || d.t === 'side') return this.match?.got(from, d);
     if (d.t === 'c' && !this.host) { this.sync = num(d.c, 0, 1e7); return; }
     if (d.t === 'jump') { this.setClock(num(d.c, 0, 1e7)); this.wasClock = this.clock(); this.sync = null; if (this.host) this.send({ t: 'jump', c: d.c }, from); return; }

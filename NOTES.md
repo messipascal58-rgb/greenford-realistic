@@ -156,3 +156,45 @@ Left out, not proven: a lock to an even 30 fps when the phone swings between 30 
 # Flicker fix (27 Dec)
 
 Phone shadows (lean.js): cars and people are drawn into the shadow picture EVERY frame, also while the still shadows are being redrawn (that now happens in a spare picture, swapped in when whole). Do not go back to every second frame: at speed the light on the player and the car then flickers, which looks like shaking. Picture size (lean.pace) now steps down when more than 14% of frames are late, and stops trying for a minute if that did not help.
+
+
+# The Job (27 Dec)
+
+job/job.js (class Heist, made in extras() of walk.js as jobs.heist). Every lorry in traffic has goods (c.load). Pull over: c.halt (roam.js brakes it at the kerb), c.edge = still moving to the left lane, c.keep = traffic must not remove it. On foot behind it: spot() gives the yellow button. Goods go in the nearest car (load on the drive car), on your back (sack), or stay in the lorry you take. Sold at index.a40.yard.drop once the police have lost you. Jobs: lorry, tills, van. Friends: messages {t:'job'} on, s (every second), till, end; everyone gets the same money. The filling station shop is a room like any other (id fuel).
+
+THE A40 (Western Avenue) - how it works
+Apply: python3 a40/patch.py <site>, after streets/patch.py (tested in that order). mksite.sh makes a fresh site_t.
+Rebuild the data: bash a40/all.sh (gen/mk.py makes A40 variants of the old r4 map generators; gen/a40geo.py = all lines, widths, lanes, lay-bys, fuel, yard; gen/marks40.py = paint; build40.py = road graph + index.a40 -> data40.json, which patch.py merges). roofs.json (jetpack roof heights, now x -800..660, z -1990..900) came from make.js run in the page, old area kept exactly; canopy, shop and shed added by hand.
+Ground level (tarmac, verges, paint, houses, trees) = ordinary tiles, rows 3 and 4 (z 600-1000), columns -5..3, plus -4_2 and 2_2. The three old tiles -3_3, -2_3, -1_3 are replaced.
+a40.js = everything with height, in 200 m pieces with 2 levels of detail, built in slices: flyover, barriers, lamps, signs (one 512 canvas), sound fences, fuel, yard, far houses beyond the map.
+Flyover: tables in index.a40.geo give z of the four carriageway edges every 10 m of x; H(x) is the height (6.4 m, open between x 168 and 282, solid ramps from -28 and to 440). a40.deck(x,z,from) is asked first by ground() in walk.js; from > H-1.5 = you are on top. a40.lid stops the jetpack going up through it. a40.up(x,z,y) = on the deck. While driving on the deck `feet` is now the car's height, elsewhere still 0.
+Walls: a40.near() is added to district.walls().
+Limits of the world: hold() / EDGE in a40.js, used by walk, drive and jet.
+Roads (roads.json): trunk 1 = Western Avenue and slip roads (E.e.trunk); L = lane lines, left first (E.Q; E.q = middle lane; car.lane); fly = over the roundabout; slip; ring; quiet = never used by passing traffic (gaps in the middle at x -770 and 632 for turning round, the yard road); go = the line really driven where it differs.
+Lanes: left lane of three always leaves at the slip road, the other two go over the flyover; joining traffic gets its own lane. So nobody has to merge. roam.shift() changes lane, roam.joinable() gives way at the roundabout, roam.lorry() asks for lorries. No taxi fares or parcels start on trunk/ring roads; no walkers on them.
+For the robbery: tiles.json index.a40 = lay (4; h = heading for a lorry facing the right way), fuel (door), yard (gate, drop inside the shed), spot. roam.cars with /lorry/.test(c.kind) && c.E.e.trunk; c.E.Q ? c.lane; roam.shift(c, 0) moves it left if there is room (not in the last 150 m of an edge). takeable() now works at any height.
+On a phone the finest house detail is switched off while you are on the carriageway (a40.out).
+Tests: t2 t2e t3 (150 s of traffic each), t5 t5b (drives), t11 (deck, jet, lorry, yard), t12 (police, map, menu), t9 (budget scan), t16 (edges, air).
+Invented: Birch Wood Fuel, Lagoon Storage, Depot Road, lay-bys, gaps in the middle. The real roundabout has lights; here cars give way.
+
+
+STREETS, 27 Dec. python3 patch.py <site folder>, before a40/patch.py (tried together: both apply, all squares build).
+Files: src/homes.js (new, copied into the site), extra.json (merged into tiles.json), patch.py. t/ = test tools.
+
+WHY THE WALLS WERE BLANK. Each 200 m map square has three levels: 0 closest, 1 middle, 2 far. Level 2 drew houses as plain
+boxes with no windows, doors or gardens. On a phone every square starts at level 2 after a jump or drive, and is upgraded one
+at a time, 2 ms a frame, after ALL far squares were in. So you stood among level 2 boxes for many seconds. Nothing missing in the map.
+
+WHAT CHANGED
+- homes.js draws levels 1 and 2 (far) with the same random numbers as houseNear in district.js (level 0). If you change a
+  colour rule, bay, porch or gable in houseNear, change look()/far() too, or houses will change as you walk up.
+- One canvas picture 'front' (512 px on phones, 1024 on computers) holds windows, doors, garage doors, gates; CELL lists places.
+  winPic picks lights/curtains/frame. On phones Fr.win uses it at level 0 also (Bag.pic), which saves about a quarter of level 0.
+- Every distance: side walls with landing window, side door, bathroom window, pipes; flats, schools, shops, garages with windows/doors.
+- Order of building (District.update): bare squares under 100 m, then other near things, middle level before closest.
+  5 ms slices for 4 s after a jump, 2 ms otherwise. Middle level reaches 120 m on phones (70 m at the station).
+- tiles.json: house[13] = [unit, metres*10 to kerb, metres*10 to pavement, ...], house[14], [15] = side gate width*10 left/right;
+  tile.tp = lamp numbers with a telegraph pole; tile.pb = marked bays [x*10, z*10, angle*1000, length*10, side].
+  Made by t/extra.mjs from the game's own ground plan (copy it to gw/ and run: node extra.mjs site_base2). New squares without them work.
+- Side gates are solid (plots()). t/gate.mjs: 1552 gates, none crosses a road centre line or touches a parked car.
+TESTS (from gw/): bash streets/t/go.sh rebuilds site_s and counts triangles; t/jobs.py, close.py, spots.py write job files for sL.mjs.
