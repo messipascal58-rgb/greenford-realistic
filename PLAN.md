@@ -17,3 +17,5 @@ Each sprint ends with one release and one new thing the player can do. Tests are
 Prices and pay: start with £1,000. A fare is £20 plus 8p a metre, tip up to 25%, less 5% a bump. Hornet £1,800, Breaker 12 £2,400, Kestrel £4,500, Longfield £6,000, armour £250. Three parcels pay £75 to £110. A first new gun should take 15 to 20 minutes.
 Left out for now: area control, extra guns, extra interiors, trading money between players.
 Emilio's side (Horsenden) is never touched.
+
+| Smoothness round, 27 Dec | live | About a quarter of the drawing work per worst frame, even motion for walking, driving and flying, things prepared before they are seen, traffic recovers from failed downloads, police freeze fixed |

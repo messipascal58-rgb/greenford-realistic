@@ -80,3 +80,64 @@ Roads and pavements (roads/patch.py, runs after shops/smooth.py; changes walk.js
 - Losing them: nobody sees you for 3 seconds, stars flash, then drop one at a time (about 11 to 16 seconds each), slower inside the blue circle on the map, slower still if you are high in the air. Sight lines use `roofs.json`, so buildings, bridges and shops hide you. Changing cars out of sight drops a star and hides you until they get close. A respray (two bays, `BAYS`), a barber, new clothes or paying the fine at a cash machine clears everything, but not while they are watching.
 - Police cars are ordinary estate cars from the fleet with stripes and lamps added in two draws. They use `Jobs.way` for the route and `Drive.solve` for bumps; `law: 1` stops them knocking people over.
 - The helicopter stays above every roof under and ahead of it, never above 92 m. About fifteen pistol shots drive it off for 40 seconds.
+
+
+# Smoothness round (27 Dec)
+
+Warm (end of lean.js): prepares each kind of surface and nearby pictures before they are first seen, one new thing every 4 frames. Add nothing special for new models: anything in the scene is found. shops/stamp.py catches an error in animate() so the picture never freezes.
+
+BUG HUNTER 1. bugs1/patch.py: python3 bugs1/patch.py <site folder>, applies cleanly to site_frozen. Run after police/buttons, before stamp.py.
+Touches drive, police, roam, street, vehicles, walk (.js).
+SERIOUS, FIXED
+1 One failed/missing/stalled file (any car, roads.json, atlas, bus.json) = no traffic for the whole session. Test: bugs1/net.mjs once|gone|stall|furn.
+2 Every parked car you got into held one of 38 parked places for ever and stayed a full model. 72 swaps: parked nearby 0 before, 38 after; full models 49 -> 3. Test: up/bu5.json, bu8.json.
+3 First cars waited for all street furniture: 12 Mb/s, 5 cars 27 s -> 4.4 s.
+4 Traffic thin or absent after a jump (Wadham 0 within 200 m for 10 s -> 8-10). Test: up/bu2.json, bugs1/six_places.jpg.
+5 Failed police car download: no police cars again that session. Failed body download on getting in: car stuck without a body. Test: up/bu9.json.
+6 Lost graphics: now a Reload button and the same place kept (10 min). Loss and saved place tested, not the reload itself.
+SESSIONS: bugs1/monkey.js, random play.
+NOT TESTED: real iPhone, real second player.
+
+
+BUG HUNTER 2: phone, online, shops
+Apply: python3 bugs2/patch.py SITE   (after shops/buttons.py, before shops/stamp.py; phone.css must sit beside patch.py). Applies cleanly to site_frozen.
+
+NOT IN PATCH (police owner): police.js:120 "const H = this.hx, hv = ..." then "hv *= .3" when hidden. Throws every frame while wanted and on a train / in a shop / in the Tillermans lobby or lift. Nothing is drawn after it: frozen picture. 120 errors in 120 frames on a train at 1, 3 and 5 stars (train.mjs). Fix: "const" -> "let".
+
+Tests: lay.mjs (17 states x 7 sizes, panels, menu), touch.mjs (real multi-touch), shops.mjs [slow|fail|hang|tex], places.mjs (moved out of 12 situations), mp.mjs (2 and 3 players), two.mjs, train.mjs. Run: SITE=site_x ./run.sh PORT file.mjs
+Results: *_before / *_after, lay_final.txt. Pictures: ba_*.jpg (left before, right after), lay_b_390x780_callwant.jpg
+Harness notes: "HIT gun covered by CANVAS" is intended (ammo label no longer takes touches upright). shops.mjs shop 0 "BAD" is the test placing you in the counter; two.mjs shows you can walk out.
+Known, not fixed: Food shop f6 cannot be walked into (fruit display, wall at 1.4 m); its Go in button shows.
+
+
+PHONE DRAWING COST (perf/)
+Files: patch.py + one new module lean.js. Run on the site after shops/buttons, before stamp.py:  python3 perf/patch.py site_dir/
+Edits walk.js, green.js, line.js, street.js; copies lean.js in. Everything is behind LITE; a computer is unchanged (green.js empty tree lists are hidden everywhere).
+
+What it does
+- Joins 161 plain-colour meshes of the station (static, inside, far, props, clutter, street furniture) into 56 vertex-colour chunks with distance cut-off and 3 coarser index lists. Runs once, a moment after Inside exists, so inside.js gut() has already cut the shop openings. New station meshes must be in STN.small / STN.big before that. t.lean().joined tells the result.
+- Trains: one mesh per material; all doors are one mesh per material sliding by morph target (trainDoors). D['door_..'] no longer exists on phones. Coarser beyond 5 m and 34 m unless aboard.
+- Shadows: lean replaces renderer.shadowMap.render on phones. Still things go in a kept map, redrawn in 4 to 14 slices when the player has moved 9 m or the scenery changed, then copied (blitFramebuffer) to the shown map; cars and people within about 27 m are drawn on top every 2nd frame. shadowMap.needsUpdate is ignored on phones. New moving things are found by themselves; new STILL groups should be added to lean.fixed in leanNow().
+- Shadow lookup 9 reads (was 16). Sky light on rough things is 9 numbers worked out from the sky picture (was two sky lookups per pixel).
+- Railway sleepers one instanced mesh per chunk; rails, ballast and sleepers hidden while the player is at street level; line trees have half the leaves, larger. Grass tufts in patches, cut at 46 m. Station gates hidden past 42 m. Cars go to the simplest shape at 17 m (was 24).
+- Picture size: lean.pace steps .8 .9 1 1.12 1.25 1.4, on the median of 90 frames, both ways, and waits longer before retrying a size that failed.
+Not done: people LOD, rooms and canal shaders, texture memory, pixel ratio on a real phone, moving shadows beyond 27 m.
+
+
+MOTION: even frames, camera, vehicles, JavaScript spikes
+Apply: python3 motion/patch.py <site>/  after police, shops, bugs1, bugs2 and perf patches, before shops/stamp.py. No new files. Checked on site_frozen alone and on frozen+bugs1+bugs2+perf (motion/site_all).
+Build and test: motion/build.sh; motion/m.sh <site> <port> <job> <out>. Jobs: m1 evenness, prof JS time and garbage, heap CPU+heap sampling, reg regressions, land, s2 shops, fr friend path, mp5.mjs two players. compare.txt = before/after of m1 (cam: mean speed, rms %, worst % away from neighbours). The harness clock now keeps running inside a frame; runs made before that overstated map-slice spikes (before1, prof_before, prof_after1/2, heap_*).
+
+Causes and fixes
+- Time over 50 ms was thrown away: now up to 100 ms, walked through in steps of 34 ms or less. Frame time counts whole refreshes (Pace in move.js); no time lost.
+- Third person camera snapped in and out at walls: spring (ease), side feelers, .2 s hold before going back out.
+- Car camera moved in .35 m steps and reacted to posts and low walls: exact distance, spring, own height spring.
+- Jetpack bumped to a halt on 1 m roof cells: slides, hops ledges, no .7 m snap on to roofs.
+- Boat camera dropped at bridges: eased.
+- Stick jumped from 0 to 12%: rescaled; steering gentler in the middle; look thumb spread over about a frame (80/s).
+- Friends: sender's time stamp (state field j) and a curve. Old copies of the page still work, without the time stamp.
+- Garbage: every wall test looped over ~1600 walls with destructuring. near() in move.js keeps 8 m squares.
+- 460 m or more from the station, people there re-made a whole map square every frame. Fixed in npc.js, and ground plans are kept 9 s after last use.
+- Map squares, wall lists, railway pieces and quay blocks are built in slices ahead of time; trees keep their numbers; labels update 10 times a second; models decode in pieces.
+
+Left out, not proven: a lock to an even 30 fps when the phone swings between 30 and 60; 30 fps physics with interpolation; splitting the GLTF parse and big mesh arrays.

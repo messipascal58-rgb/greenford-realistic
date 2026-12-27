@@ -1,4 +1,5 @@
 // Street life: police on the beat, teenagers messing about, a dealer, robberies, and people who talk and run. Everyone here is made up.
+import { near } from './move.js';
 import * as THREE from 'three';
 import { hold } from './combat.js';
 import { LIFT, onRoof } from './tower.js';
@@ -24,9 +25,9 @@ export class Life {
   stay(N, yaw, anim) { N.state = 'run'; N.run = null; if (yaw !== undefined) N.yawTo = yaw; N.still = anim || null; }
   face(N, o) { return Math.atan2(-(o.z - N.z), o.x - N.x); }
   // straight towards something, bending round walls
-  open(x, z, y) { for (const g of this.segs) { if (y + .4 < g[4] || y + .4 > g[5]) continue; const ax = g[0], az = g[1], bx = g[2], bz = g[3]; if ((ax < x - .5 && bx < x - .5) || (ax > x + .5 && bx > x + .5) || (az < z - .5 && bz < z - .5) || (az > z + .5 && bz > z + .5)) continue; const dx = bx - ax, dz = bz - az, l = dx * dx + dz * dz, t = l ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l)) : 0; if (Math.hypot(x - ax - dx * t, z - az - dz * t) < .4) return false; } return true; }
+  open(x, z, y) { for (const g of near(this.segs, x, z)) { if (y + .4 < g[4] || y + .4 > g[5]) continue; const ax = g[0], az = g[1], bx = g[2], bz = g[3]; if ((ax < x - .5 && bx < x - .5) || (ax > x + .5 && bx > x + .5) || (az < z - .5 && bz < z - .5) || (az > z + .5 && bz > z + .5)) continue; const dx = bx - ax, dz = bz - az, l = dx * dx + dz * dz, t = l ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l)) : 0; if (Math.hypot(x - ax - dx * t, z - az - dz * t) < .4) return false; } return true; }
   move(N, dx, dz, v) { const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l; N.state = 'run'; N.onrail = 1; N.still = null; if ((N.thinkT = (N.thinkT || 0) - this.dt) <= 0) { N.thinkT = .13; N.bend ||= 0; let got = null; const s = N.bend < 0 ? -1 : 1; for (const a of [0, .5 * s, 1 * s, -.5 * s, 1.5 * s, -1 * s, 2.1 * s, -1.5 * s, -2.1 * s]) { const c = Math.cos(a), k = Math.sin(a), x = dx * c - dz * k, z = dx * k + dz * c; if (this.open(N.x + x * .75, N.z + z * .75, N.y) && (Math.abs(a) > .1 || this.open(N.x + x * 1.4, N.z + z * 1.4, N.y))) { got = a; break; } } N.bend = got ?? 0; N.block = got === null; } const c = Math.cos(N.bend), k = Math.sin(N.bend); N.run = N.block ? null : [dx * c - dz * k, dx * k + dz * c, v]; }
-  sees(a, b) { const dx = b.x - a.x, dz = b.z - a.z, y = (a.y ?? 0) + 1.4; for (const [ax, az, bx, bz, lo, hi] of this.segs) { if (y < lo || y > hi) continue; const ex = bx - ax, ez = bz - az, q = dx * ez - dz * ex; if (Math.abs(q) < 1e-9 || Math.abs(ex) + Math.abs(ez) < .4) continue; const s = ((ax - a.x) * ez - (az - a.z) * ex) / q, u = ((ax - a.x) * dz - (az - a.z) * dx) / q; if (s > 0 && s < 1 && u > 0 && u < 1) return false; } return true; }
+  sees(a, b) { const dx = b.x - a.x, dz = b.z - a.z, y = (a.y ?? 0) + 1.4; for (const g of this.segs) { const ax = g[0], az = g[1], bx = g[2], bz = g[3]; if (y < g[4] || y > g[5]) continue; const ex = bx - ax, ez = bz - az, q = dx * ez - dz * ex; if (Math.abs(q) < 1e-9 || Math.abs(ex) + Math.abs(ez) < .4) continue; const s = ((ax - a.x) * ez - (az - a.z) * ex) / q, u = ((ax - a.x) * dz - (az - a.z) * dx) / q; if (s > 0 && s < 1 && u > 0 && u < 1) return false; } return true; }
   get where() { const p = this.player; return Math.hypot(p.x + 40, p.z + 680) < 170 ? 'quay' : Math.hypot(p.x, p.z - 30) < 150 ? 'station' : 'street'; }
   me() { const p = this.player; return { x: p.x, z: p.z, y: this.feet() }; }
   // ---------- talking: a recorded line with words over the head

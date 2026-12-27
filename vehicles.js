@@ -14,7 +14,7 @@ export class Vehicles {
   constructor(packed, { base = '', manifest = null, onMaterial = null, env = null, textures = null, anisotropy = 4 } = {}) { Object.assign(this, { packed, base, manifest, onMaterial, env, textures, anisotropy }); this.kits = {}; this.mats = {}; this.count = 0; }
   async init() {
     if (!this.manifest) this.manifest = await (await fetch(this.base + 'manifest.json')).json();
-    if (!this.textures) { const L = new THREE.TextureLoader(); this.textures = await Promise.all(['atlas_c.jpg', 'atlas_m.jpg'].map(f => L.loadAsync(this.base + f))); }
+    if (!this.textures) { const L = new THREE.TextureLoader(); const get = async (f, n = 0) => { try { return await L.loadAsync(this.base + f); } catch (e) { if (n > 3) throw e; await new Promise(r => setTimeout(r, 800 * (n + 1))); return get(f, n + 1); } }; this.textures = await Promise.all(['atlas_c.jpg', 'atlas_m.jpg'].map(f => get(f))); }
     const [c, m] = this.textures; c.colorSpace = THREE.SRGBColorSpace; for (const t of [c, m]) { t.flipY = false; t.anisotropy = this.anisotropy; t.needsUpdate = true; }
   }
   // one shared set of materials for every vehicle
@@ -30,7 +30,8 @@ export class Vehicles {
   screen() { return this.mat('SCREEN', () => new THREE.MeshStandardMaterial({ map: this.textures[0], emissiveMap: this.textures[0], emissive: 0xffffff, emissiveIntensity: .85, roughness: .18, color: 0x333333 })); }
   plate(i) { return this.mat('PLATE:' + (i & 3), () => { const t = this.textures[0].clone(); t.offset.set(0, (i & 3) * 56 / 1024); t.needsUpdate = true; return new THREE.MeshStandardMaterial({ map: t, roughness: .3 }); }); }
   pick(n, colour, plate) { return n === 'PAINT' ? this.paint(colour) : n === 'TRIM' ? this.trim() : n === 'CABIN' ? this.cabin() : n === 'GLASS' ? this.glass() : n === 'SCREEN' ? this.screen() : n === 'PLATE' ? this.plate(plate) : this.lamp(n.startsWith('IND') ? 'IND' : n, 0); }
-  async kit(kind) { return this.kits[kind] ||= (async () => {
+  async kit(kind) { this.got ||= new Set(); return this.kits[kind] ||= this.fetchKit(kind).then(k => { this.got.add(kind); return k; }, e => { delete this.kits[kind]; throw e; }); }
+  async fetchKit(kind) { return (async () => {
     const info = this.manifest.vehicles[kind]; if (!info) throw Error('no vehicle ' + kind); const root = (await this.packed(this.base + info.file)).scene, get = n => root.getObjectByName(n); root.updateMatrixWorld(true);
     const prims = o => { const L = []; o?.traverse(q => { if (q.isMesh) L.push({ name: q.material.name, geometry: flat(q.geometry) }); }); return L; };
     const wheels = []; get('lod1').children.forEach(o => { if (o.name.startsWith('lod1_') && o.name !== 'lod1_body') wheels.push({ name: o.name.slice(5), p: o.position.clone(), flip: Math.abs(o.quaternion.y) > .5 }); });
