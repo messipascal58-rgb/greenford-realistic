@@ -141,3 +141,13 @@ Causes and fixes
 - Map squares, wall lists, railway pieces and quay blocks are built in slices ahead of time; trees keep their numbers; labels update 10 times a second; models decode in pieces.
 
 Left out, not proven: a lock to an even 30 fps when the phone swings between 30 and 60; 30 fps physics with interpolation; splitting the GLTF parse and big mesh arrays.
+
+
+# Quicker opening (27 Dec)
+
+- Shapes in the .json files are packed by shops/pack.py ("ops" says how; spread() in walk.js undoes it). Files without "ops" still work.
+- The page asks for everything a phone needs to open at once (list in shops/first.json; make it again with load.mjs if start-up files change).
+- sw.js keeps files between visits, only those asked for by fingerprint (?v=).
+- Phones use one shine number per surface (SHINE in walk.js) and never load the *_r.jpg pictures.
+- Trains load just after the game opens (trainsP).
+- Settings > Test this phone times the picture with one thing left out at a time (speedTest in lean.js).
