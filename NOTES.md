@@ -527,3 +527,8 @@ MOTORBIKES, BICYCLES AND E-SCOOTERS, 28 Dec (all invented)
 - roam.js: car park models are fetched only within 75 m, three at a time. bikeKind() puts a rider in traffic (one on phones, two on computers), only with models already here.
 Tests (site_4c, from gw/): bash cars/go.sh u2.json XX 480x600 (all fifteen, side on), u3 (tricks), u4 (easy driving, traffic rider), u6 (grass, police, first person), u8 (scooters), t8 (budgets). node cars/chk.js file checks a job file. node cars/mpc.mjs = two players.
 cap/patch.py: lean.pace() notices when a device saving battery holds the page at 30 a second, and puts the sharp picture back.
+
+## Big map and faster easy driving (28 Dec)
+- `bigmap.js` (class BigMap): click or tap `#map`, or press M, opens a full-screen map (sound is now the button only). Drag, pinch, wheel, + and -. Tap a place or a spot: Show me the way (purple line on both maps, `jobs.way`) or Go there now (named places).
+- `ease.route` / `ease.toGo` are set from it: with the thumb still the car takes the turnings of the way shown and slows near the end.
+- Easy driving no longer has a top speed: only bends, traffic and tight gaps slow the car. Tight bends use less grip (`.72`).
