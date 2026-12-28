@@ -539,6 +539,14 @@ surface.js  three shared pictures worked out in code (plate, grain, puff, 512/51
             wear() in the hull shader: roughness under .62 = painted sheets, over .76 = concrete or plaster, metal over .85 and golden = foil. Off beyond 75 m, except on the rockets. uniforms craft (1 first stage, 2 ship, 3 capsule; frost; soot), skin (scale, strength), scrA/scrB (cells of the sheet that move: control room).
 blaze.js    flame (cone + sheet that faces you, diamonds), Smoke (bumps, sun side and fire side, sorted), Sparks (embers, ice), lamps (all glows of a place in one draw), pool (light on the grass), yard (concrete out of doors on the game's own block material, real shadows kept).
 fireP       U.fireP: where the fire is and how strong. blast() sets it, update() lets it fade. Lights rocket, tower, concrete and smoke.
-orbitSun    the sun goes round once in 420 s near the station (sunT, starts at 0 when you leave the Earth): night from about 1:55 to 3:05. Not in space fights, the town or on the Moon.
+orbitSun    the sun goes round once in 600 s near the station (sunT, starts at 38 when you leave the Earth): night for sunT about 150 to 260. Not in space fights, the town or on the Moon.
 shops()     rooms behind shop windows are worked out in one flat pane each. woods()/lean() = leafy trees and bushes of Greenford, the nearest 11 and 9 on the phone; the rest are lumps.
 Pictures    space/shots/before_*.jpg and after_*.jpg (same places, t5/look.json). Cost by part: t5/ab.json.
+
+ROUND 7
+planet.js   Earth and Moon painted once on the GPU, in tiles (land, slopes + city lights, clouds, Moon ball, Moon soil). If it fails the old balls stay. New after a lost graphics context: old ones stay.
+fittings.js what is inside the hall (deck, wall bays, cafe, corridor), on the hull (bulk, BULK = solid boxes, tugs, workers) and round the Moon base (yard, lamps, stones, prints, tracks, longShade, soil).
+U.room      flat mirror of the hall for the shiny floor. MSUN = low sun used only on the Moon.
+seal()      play.js: inside the control room only what the window and the door let you see is drawn (layers.mask 0, given back by unseal() on the way out and in leave()).
+s_buggy     slides round a boulder instead of stopping on it.
+Tests       t5/v1.json v2.json (v2_ pictures), p5.json control room, fail2.json planets fail, walks.json spacewalk, walk2.json buggy against boulders. ba.py = old beside new.
