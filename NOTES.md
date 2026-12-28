@@ -532,3 +532,13 @@ cap/patch.py: lean.pace() notices when a device saving battery holds the page at
 - `bigmap.js` (class BigMap): click or tap `#map`, or press M, opens a full-screen map (sound is now the button only). Drag, pinch, wheel, + and -. Tap a place or a spot: Show me the way (purple line on both maps, `jobs.way`) or Go there now (named places).
 - `ease.route` / `ease.toGo` are set from it: with the thumb still the car takes the turnings of the way shown and slows near the end.
 - Easy driving no longer has a top speed: only bends, traffic and tight gaps slow the car. Tight bends use less grip (`.72`).
+
+## Space looks (28 Dec)
+ROUND 6 (28 Dec): LOOKS
+surface.js  three shared pictures worked out in code (plate, grain, puff, 512/512/128) and three small mirrors (ground, orbit, town). About 100 ms in 164 slices, started within 170 m of the site, or on the way up. skinOn = 0 until they are there, and if anything fails: then everything looks as in round 5. NEVER call a file skin.js: craft/ has one and the site folder is flat.
+            wear() in the hull shader: roughness under .62 = painted sheets, over .76 = concrete or plaster, metal over .85 and golden = foil. Off beyond 75 m, except on the rockets. uniforms craft (1 first stage, 2 ship, 3 capsule; frost; soot), skin (scale, strength), scrA/scrB (cells of the sheet that move: control room).
+blaze.js    flame (cone + sheet that faces you, diamonds), Smoke (bumps, sun side and fire side, sorted), Sparks (embers, ice), lamps (all glows of a place in one draw), pool (light on the grass), yard (concrete out of doors on the game's own block material, real shadows kept).
+fireP       U.fireP: where the fire is and how strong. blast() sets it, update() lets it fade. Lights rocket, tower, concrete and smoke.
+orbitSun    the sun goes round once in 420 s near the station (sunT, starts at 0 when you leave the Earth): night from about 1:55 to 3:05. Not in space fights, the town or on the Moon.
+shops()     rooms behind shop windows are worked out in one flat pane each. woods()/lean() = leafy trees and bushes of Greenford, the nearest 11 and 9 on the phone; the rest are lumps.
+Pictures    space/shots/before_*.jpg and after_*.jpg (same places, t5/look.json). Cost by part: t5/ab.json.
