@@ -3061,6 +3061,2398 @@
     ]
    },
    "default_colour": "carwhite"
+  },
+  "bike_cruiser": {
+   "file": "bike_cruiser.glb",
+   "length": 2.36,
+   "width": 0.98,
+   "width_mirrors": 1.395,
+   "height": 0.989,
+   "lamps": {
+    "head": [
+     [
+      -0.807,
+      0.86,
+      0.022,
+      0.093,
+      0.123,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      1.075,
+      0.555,
+      0.005,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -0.751,
+      0.8,
+      0.182,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      1.031,
+      0.6,
+      0.152,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -0.751,
+      0.8,
+      -0.182,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      1.031,
+      0.6,
+      -0.152,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 13958,
+     "draw_calls": 9
+    },
+    "lod1": {
+     "triangles": 2173,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 1241,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 507728,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 1.7,
+   "track": 0,
+   "wheel_radius": 0.325,
+   "front_axle_x": -0.98,
+   "rear_axle_x": 0.72,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.12,
+   "max_lean": 0.8,
+   "steer_lock": 34,
+   "turning_circle": 4,
+   "suspension": 0.7,
+   "name": "Calder Drover 1800",
+   "default_colour": "carblack",
+   "rider_eye": [
+    0.2,
+    1.52,
+    0.0
+   ],
+   "seat": [
+    0.32,
+    0.725,
+    0.0
+   ],
+   "rider_hips": [
+    0.33,
+    0.8,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.344,
+     1.12,
+     0.43
+    ],
+    "right": [
+     -0.344,
+     1.12,
+     -0.43
+    ]
+   },
+   "feet": {
+    "left": [
+     -0.5,
+     0.318,
+     0.235
+    ],
+    "right": [
+     -0.5,
+     0.318,
+     -0.235
+    ]
+   },
+   "torso_lean_deg": 0,
+   "mass": 310,
+   "top_speed": 49,
+   "accel_0_60": 4.6,
+   "sound": "vtwin",
+   "sport": {
+    "a": 8.8,
+    "max": 68,
+    "brakes": 8,
+    "grip": 6.6,
+    "gear": 13,
+    "leanMax": 0.6,
+    "leanK": 5.5,
+    "wheel": 0.1,
+    "road": 1,
+    "cam": [
+     4.3,
+     1.75
+    ]
+   },
+   "driver_eye": [
+    0.2,
+    1.52,
+    0.0
+   ]
+  },
+  "bike_tourer": {
+   "file": "bike_tourer.glb",
+   "length": 2.45,
+   "width": 0.98,
+   "width_mirrors": 1.375,
+   "height": 1.008,
+   "lamps": {
+    "head": [
+     [
+      -0.871,
+      0.907,
+      0.012,
+      0.08,
+      0.176,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      1.192,
+      0.716,
+      0.022,
+      0.124,
+      0.292,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -0.731,
+      0.8,
+      0.282,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      1.031,
+      0.6,
+      0.152,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -0.731,
+      0.8,
+      -0.282,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      1.031,
+      0.6,
+      -0.152,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 16626,
+     "draw_calls": 9
+    },
+    "lod1": {
+     "triangles": 2242,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 1383,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 560464,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 1.7,
+   "track": 0,
+   "wheel_radius": 0.325,
+   "front_axle_x": -0.98,
+   "rear_axle_x": 0.72,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.12,
+   "max_lean": 0.8,
+   "steer_lock": 34,
+   "turning_circle": 4,
+   "suspension": 0.7,
+   "name": "Calder Drover Grand",
+   "default_colour": "navy",
+   "rider_eye": [
+    0.2,
+    1.52,
+    0.0
+   ],
+   "seat": [
+    0.32,
+    0.725,
+    0.0
+   ],
+   "rider_hips": [
+    0.33,
+    0.8,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.329,
+     0.985,
+     0.42
+    ],
+    "right": [
+     -0.329,
+     0.985,
+     -0.42
+    ]
+   },
+   "feet": {
+    "left": [
+     -0.36,
+     0.262,
+     0.235
+    ],
+    "right": [
+     -0.36,
+     0.262,
+     -0.235
+    ]
+   },
+   "torso_lean_deg": -1,
+   "mass": 385,
+   "top_speed": 49,
+   "accel_0_60": 4.6,
+   "sound": "vtwin",
+   "sport": {
+    "a": 7.6,
+    "max": 66,
+    "brakes": 8,
+    "grip": 6.2,
+    "gear": 13,
+    "leanMax": 0.6,
+    "leanK": 5.5,
+    "wheel": 0.1,
+    "road": 1,
+    "cam": [
+     4.5,
+     1.75
+    ]
+   },
+   "driver_eye": [
+    0.2,
+    1.52,
+    0.0
+   ]
+  },
+  "bike_super": {
+   "file": "bike_super.glb",
+   "length": 2.05,
+   "width": 0.76,
+   "width_mirrors": 1.038,
+   "height": 0.838,
+   "lamps": {
+    "head": [
+     [
+      -0.97,
+      0.797,
+      0.106,
+      0.08,
+      0.06,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      0.905,
+      0.978,
+      0.004,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -0.651,
+      0.7,
+      0.227,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      0.911,
+      0.86,
+      0.112,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -0.651,
+      0.7,
+      -0.227,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      0.911,
+      0.86,
+      -0.112,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 12522,
+     "draw_calls": 9
+    },
+    "lod1": {
+     "triangles": 2016,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 675,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 431236,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 1.42,
+   "track": 0,
+   "wheel_radius": 0.314,
+   "front_axle_x": -0.71,
+   "rear_axle_x": 0.71,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.12,
+   "max_lean": 0.8,
+   "steer_lock": 27,
+   "turning_circle": 4,
+   "suspension": 0.5,
+   "name": "Vantoro R1K",
+   "default_colour": "carred",
+   "rider_eye": [
+    -0.02,
+    1.34,
+    0.0
+   ],
+   "seat": [
+    0.24,
+    0.86,
+    0.0
+   ],
+   "rider_hips": [
+    0.285,
+    0.965,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.418,
+     0.734,
+     0.297
+    ],
+    "right": [
+     -0.418,
+     0.734,
+     -0.297
+    ]
+   },
+   "feet": {
+    "left": [
+     0.265,
+     0.452,
+     0.195
+    ],
+    "right": [
+     0.265,
+     0.452,
+     -0.195
+    ]
+   },
+   "torso_lean_deg": 46,
+   "mass": 192,
+   "top_speed": 88,
+   "accel_0_60": 2.9,
+   "sound": "four4",
+   "sport": {
+    "a": 19,
+    "max": 108,
+    "brakes": 11.5,
+    "grip": 10.5,
+    "gear": 17,
+    "leanMax": 1.0,
+    "leanK": 9,
+    "wheel": 0.62,
+    "road": 1,
+    "cam": [
+     4.1,
+     1.55
+    ]
+   },
+   "driver_eye": [
+    -0.02,
+    1.34,
+    0.0
+   ]
+  },
+  "bike_sport": {
+   "file": "bike_sport.glb",
+   "length": 2.04,
+   "width": 0.78,
+   "width_mirrors": 1.083,
+   "height": 0.862,
+   "lamps": {
+    "head": [
+     [
+      -0.998,
+      0.819,
+      0.002,
+      0.08,
+      0.079,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      0.865,
+      0.955,
+      0.023,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -0.691,
+      0.76,
+      0.247,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      0.881,
+      0.84,
+      0.112,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -0.691,
+      0.76,
+      -0.247,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      0.881,
+      0.84,
+      -0.112,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 10552,
+     "draw_calls": 9
+    },
+    "lod1": {
+     "triangles": 2189,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 929,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 411244,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 1.42,
+   "track": 0,
+   "wheel_radius": 0.31,
+   "front_axle_x": -0.72,
+   "rear_axle_x": 0.7,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.12,
+   "max_lean": 0.8,
+   "steer_lock": 29,
+   "turning_circle": 4,
+   "suspension": 0.5,
+   "name": "Ostrel S9",
+   "default_colour": "carblack",
+   "rider_eye": [
+    -0.0,
+    1.39,
+    0.0
+   ],
+   "seat": [
+    0.26,
+    0.872,
+    0.0
+   ],
+   "rider_hips": [
+    0.3,
+    0.975,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.402,
+     0.796,
+     0.305
+    ],
+    "right": [
+     -0.402,
+     0.796,
+     -0.305
+    ]
+   },
+   "feet": {
+    "left": [
+     0.26,
+     0.447,
+     0.195
+    ],
+    "right": [
+     0.26,
+     0.447,
+     -0.195
+    ]
+   },
+   "torso_lean_deg": 38,
+   "mass": 186,
+   "top_speed": 79,
+   "accel_0_60": 3.1,
+   "sound": "twin90",
+   "sport": {
+    "a": 17,
+    "max": 96,
+    "brakes": 11,
+    "grip": 10,
+    "gear": 14,
+    "leanMax": 0.98,
+    "leanK": 10,
+    "wheel": 0.55,
+    "road": 1,
+    "cam": [
+     4.0,
+     1.6
+    ]
+   },
+   "driver_eye": [
+    -0.0,
+    1.39,
+    0.0
+   ]
+  },
+  "bike_street": {
+   "file": "bike_street.glb",
+   "length": 2.02,
+   "width": 0.86,
+   "width_mirrors": 1.188,
+   "height": 0.898,
+   "lamps": {
+    "head": [
+     [
+      -0.717,
+      0.816,
+      0.06,
+      0.08,
+      0.06,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      0.765,
+      0.905,
+      0.002,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -0.591,
+      0.8,
+      0.182,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      0.811,
+      0.8,
+      0.112,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -0.591,
+      0.8,
+      -0.182,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      0.811,
+      0.8,
+      -0.112,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 11708,
+     "draw_calls": 8
+    },
+    "lod1": {
+     "triangles": 2038,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 620,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 417936,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 1.4,
+   "track": 0,
+   "wheel_radius": 0.31,
+   "front_axle_x": -0.71,
+   "rear_axle_x": 0.69,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.12,
+   "max_lean": 0.8,
+   "steer_lock": 33,
+   "turning_circle": 4,
+   "suspension": 0.5,
+   "name": "Brakk 9 Naked",
+   "default_colour": "lime",
+   "rider_eye": [
+    0.02,
+    1.5,
+    0.0
+   ],
+   "seat": [
+    0.24,
+    0.85,
+    0.0
+   ],
+   "rider_hips": [
+    0.265,
+    0.945,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.3,
+     0.942,
+     0.365
+    ],
+    "right": [
+     -0.3,
+     0.942,
+     -0.365
+    ]
+   },
+   "feet": {
+    "left": [
+     0.215,
+     0.422,
+     0.195
+    ],
+    "right": [
+     0.215,
+     0.422,
+     -0.195
+    ]
+   },
+   "torso_lean_deg": 22,
+   "mass": 198,
+   "top_speed": 69,
+   "accel_0_60": 3.2,
+   "sound": "triple",
+   "sport": {
+    "a": 17.5,
+    "max": 82,
+    "brakes": 11,
+    "grip": 9.5,
+    "gear": 11,
+    "leanMax": 0.92,
+    "leanK": 10,
+    "wheel": 0.8,
+    "road": 1,
+    "cam": [
+     4.0,
+     1.7
+    ]
+   },
+   "driver_eye": [
+    0.02,
+    1.5,
+    0.0
+   ]
+  },
+  "bike_adv": {
+   "file": "bike_adv.glb",
+   "length": 2.28,
+   "width": 0.95,
+   "width_mirrors": 1.4,
+   "height": 0.975,
+   "lamps": {
+    "head": [
+     [
+      -0.887,
+      0.952,
+      0.062,
+      0.139,
+      0.06,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      0.96,
+      0.905,
+      0.004,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -0.771,
+      0.9,
+      0.227,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      0.961,
+      0.86,
+      0.132,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -0.771,
+      0.9,
+      -0.227,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      0.961,
+      0.86,
+      -0.132,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 13210,
+     "draw_calls": 9
+    },
+    "lod1": {
+     "triangles": 2036,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 882,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 519948,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 1.54,
+   "track": 0,
+   "wheel_radius": 0.33,
+   "front_axle_x": -0.8,
+   "rear_axle_x": 0.74,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.12,
+   "max_lean": 0.8,
+   "steer_lock": 40,
+   "turning_circle": 4,
+   "suspension": 0.9,
+   "name": "Fellrunner 1200",
+   "default_colour": "champagne",
+   "rider_eye": [
+    0.06,
+    1.66,
+    0.0
+   ],
+   "seat": [
+    0.26,
+    0.905,
+    0.0
+   ],
+   "rider_hips": [
+    0.27,
+    0.995,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.343,
+     1.121,
+     0.41
+    ],
+    "right": [
+     -0.343,
+     1.121,
+     -0.41
+    ]
+   },
+   "feet": {
+    "left": [
+     0.09,
+     0.41,
+     0.195
+    ],
+    "right": [
+     0.09,
+     0.41,
+     -0.195
+    ]
+   },
+   "torso_lean_deg": 7,
+   "mass": 245,
+   "top_speed": 58,
+   "accel_0_60": 3.6,
+   "sound": "boxer",
+   "sport": {
+    "a": 13,
+    "max": 72,
+    "brakes": 9.5,
+    "grip": 8,
+    "gear": 12,
+    "leanMax": 0.78,
+    "leanK": 7.5,
+    "wheel": 0.5,
+    "hop": 1.7,
+    "cam": [
+     4.5,
+     1.95
+    ]
+   },
+   "driver_eye": [
+    0.06,
+    1.66,
+    0.0
+   ]
+  },
+  "bike_cafe": {
+   "file": "bike_cafe.glb",
+   "length": 2.08,
+   "width": 0.86,
+   "width_mirrors": 0.984,
+   "height": 0.872,
+   "lamps": {
+    "head": [
+     [
+      -0.657,
+      0.845,
+      0.02,
+      0.093,
+      0.118,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      0.833,
+      0.856,
+      0.005,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      -0.591,
+      0.8,
+      0.167,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      0.771,
+      0.8,
+      0.152,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      -0.591,
+      0.8,
+      -0.167,
+      0.08,
+      0.06,
+      -1.0
+     ],
+     [
+      0.771,
+      0.8,
+      -0.152,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 12362,
+     "draw_calls": 9
+    },
+    "lod1": {
+     "triangles": 2007,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 933,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 457220,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 1.42,
+   "track": 0,
+   "wheel_radius": 0.318,
+   "front_axle_x": -0.73,
+   "rear_axle_x": 0.69,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.12,
+   "max_lean": 0.8,
+   "steer_lock": 32,
+   "turning_circle": 4,
+   "suspension": 0.5,
+   "name": "Whitlock 650 Cafe",
+   "default_colour": "green",
+   "rider_eye": [
+    0.02,
+    1.45,
+    0.0
+   ],
+   "seat": [
+    0.3,
+    0.828,
+    0.0
+   ],
+   "rider_hips": [
+    0.31,
+    0.92,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.373,
+     0.853,
+     0.299
+    ],
+    "right": [
+     -0.373,
+     0.853,
+     -0.299
+    ]
+   },
+   "feet": {
+    "left": [
+     0.195,
+     0.395,
+     0.185
+    ],
+    "right": [
+     0.195,
+     0.395,
+     -0.185
+    ]
+   },
+   "torso_lean_deg": 30,
+   "mass": 202,
+   "top_speed": 50,
+   "accel_0_60": 5.2,
+   "sound": "ptwin",
+   "sport": {
+    "a": 10,
+    "max": 64,
+    "brakes": 8.5,
+    "grip": 8,
+    "gear": 9.5,
+    "leanMax": 0.8,
+    "leanK": 8,
+    "wheel": 0.25,
+    "road": 1,
+    "cam": [
+     4.0,
+     1.65
+    ]
+   },
+   "driver_eye": [
+    0.02,
+    1.45,
+    0.0
+   ]
+  },
+  "bike_dirt": {
+   "file": "bike_dirt.glb",
+   "length": 2.18,
+   "width": 0.9,
+   "width_mirrors": 1.273,
+   "height": 0.889,
+   "lamps": {
+    "head": [
+     [
+      -0.738,
+      0.955,
+      0.002,
+      0.08,
+      0.06,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      0.935,
+      0.955,
+      0.004,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      0.911,
+      0.9,
+      0.097,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      0.911,
+      0.9,
+      -0.097,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 11736,
+     "draw_calls": 7
+    },
+    "lod1": {
+     "triangles": 2036,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 787,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 485784,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 1.45,
+   "track": 0,
+   "wheel_radius": 0.34,
+   "front_axle_x": -0.74,
+   "rear_axle_x": 0.71,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.12,
+   "max_lean": 0.8,
+   "steer_lock": 44,
+   "turning_circle": 4,
+   "suspension": 1,
+   "name": "Grubb 450 Hopper",
+   "default_colour": "electric",
+   "rider_eye": [
+    -0.02,
+    1.72,
+    0.0
+   ],
+   "seat": [
+    0.18,
+    0.965,
+    0.0
+   ],
+   "rider_hips": [
+    0.16,
+    1.045,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.263,
+     1.166,
+     0.38
+    ],
+    "right": [
+     -0.263,
+     1.166,
+     -0.38
+    ]
+   },
+   "feet": {
+    "left": [
+     0.12,
+     0.422,
+     0.165
+    ],
+    "right": [
+     0.12,
+     0.422,
+     -0.165
+    ]
+   },
+   "torso_lean_deg": 10,
+   "mass": 112,
+   "top_speed": 40,
+   "accel_0_60": 4.2,
+   "sound": "single",
+   "sport": {
+    "a": 14.5,
+    "max": 50,
+    "brakes": 9,
+    "grip": 8,
+    "gear": 8,
+    "leanMax": 0.8,
+    "leanK": 11,
+    "wheel": 0.95,
+    "hop": 4.2,
+    "cam": [
+     4.0,
+     1.85
+    ]
+   },
+   "driver_eye": [
+    -0.02,
+    1.72,
+    0.0
+   ]
+  },
+  "pbike_road": {
+   "file": "pbike_road.glb",
+   "length": 1.681,
+   "width": 0.62,
+   "width_mirrors": 1.012,
+   "height": 0.473,
+   "lamps": {
+    "head": [
+     [
+      -0.533,
+      0.859,
+      -0.0,
+      0.08,
+      0.06,
+      -1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 7368,
+     "draw_calls": 5
+    },
+    "lod1": {
+     "triangles": 1572,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 547,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 305660,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r",
+     "cranks",
+     "pedal_l",
+     "pedal_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 1.005,
+   "track": 0,
+   "wheel_radius": 0.338,
+   "front_axle_x": -0.575,
+   "rear_axle_x": 0.43,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.1,
+   "max_lean": 0.8,
+   "steer_lock": 45,
+   "turning_circle": 4,
+   "suspension": 0.5,
+   "name": "Lumen Aero",
+   "default_colour": "carred",
+   "rider_eye": [
+    -0.1,
+    1.5,
+    0.0
+   ],
+   "seat": [
+    0.215,
+    1.005,
+    0.0
+   ],
+   "rider_hips": [
+    0.215,
+    1.07,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.481,
+     0.855,
+     0.205
+    ],
+    "right": [
+     -0.481,
+     0.855,
+     -0.205
+    ]
+   },
+   "feet": {
+    "left": [
+     0.185,
+     0.282,
+     0.13
+    ],
+    "right": [
+     -0.155,
+     0.282,
+     -0.13
+    ]
+   },
+   "torso_lean_deg": 50,
+   "mass": 8,
+   "top_speed": 19,
+   "accel_0_60": 20,
+   "sound": "cycle",
+   "crank": {
+    "x": 0.015,
+    "y": 0.282,
+    "r": 0.17,
+    "z": 0.13,
+    "ratio": 3.0
+   },
+   "sport": {
+    "brakes": 7,
+    "gear": 99,
+    "leanMax": 0.62,
+    "leanK": 9,
+    "cam": [
+     3.6,
+     1.75
+    ],
+    "a": 3.4,
+    "max": 24,
+    "grip": 7.5,
+    "road": 1
+   },
+   "driver_eye": [
+    -0.1,
+    1.5,
+    0.0
+   ]
+  },
+  "pbike_mtb": {
+   "file": "pbike_mtb.glb",
+   "length": 1.926,
+   "width": 0.62,
+   "width_mirrors": 0.983,
+   "height": 0.836,
+   "lamps": {
+    "head": [
+     [
+      -0.498,
+      0.895,
+      -0.0,
+      0.08,
+      0.06,
+      -1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 8444,
+     "draw_calls": 5
+    },
+    "lod1": {
+     "triangles": 1553,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 431,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 384668,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r",
+     "cranks",
+     "pedal_l",
+     "pedal_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 1.19,
+   "track": 0,
+   "wheel_radius": 0.368,
+   "front_axle_x": -0.72,
+   "rear_axle_x": 0.47,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.1,
+   "max_lean": 0.8,
+   "steer_lock": 45,
+   "turning_circle": 4,
+   "suspension": 0.5,
+   "name": "Scree 160",
+   "default_colour": "electric",
+   "rider_eye": [
+    0.0,
+    1.62,
+    0.0
+   ],
+   "seat": [
+    0.235,
+    0.965,
+    0.0
+   ],
+   "rider_hips": [
+    0.235,
+    1.04,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.371,
+     0.896,
+     0.355
+    ],
+    "right": [
+     -0.371,
+     0.896,
+     -0.355
+    ]
+   },
+   "feet": {
+    "left": [
+     0.17,
+     0.357,
+     0.13
+    ],
+    "right": [
+     -0.17,
+     0.357,
+     -0.13
+    ]
+   },
+   "torso_lean_deg": 24,
+   "mass": 14,
+   "top_speed": 14,
+   "accel_0_60": 20,
+   "sound": "cycle",
+   "crank": {
+    "x": 0.0,
+    "y": 0.357,
+    "r": 0.17,
+    "z": 0.13,
+    "ratio": 2.0
+   },
+   "sport": {
+    "brakes": 7,
+    "gear": 99,
+    "leanMax": 0.62,
+    "leanK": 9,
+    "cam": [
+     3.6,
+     1.75
+    ],
+    "a": 3.2,
+    "max": 19,
+    "grip": 7.5,
+    "hop": 3.0,
+    "wheel": 0.5,
+    "rough": 1
+   },
+   "driver_eye": [
+    0.0,
+    1.62,
+    0.0
+   ]
+  },
+  "pbike_bmx": {
+   "file": "pbike_bmx.glb",
+   "length": 1.4580000000000002,
+   "width": 0.62,
+   "width_mirrors": 0.9,
+   "height": 0.723,
+   "lamps": {
+    "head": [
+     [
+      -0.467,
+      0.66,
+      -0.0,
+      0.08,
+      0.06,
+      -1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 6114,
+     "draw_calls": 5
+    },
+    "lod1": {
+     "triangles": 1551,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 428,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 275564,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r",
+     "cranks",
+     "pedal_l",
+     "pedal_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 0.95,
+   "track": 0,
+   "wheel_radius": 0.254,
+   "front_axle_x": -0.525,
+   "rear_axle_x": 0.425,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.1,
+   "max_lean": 0.8,
+   "steer_lock": 45,
+   "turning_circle": 4,
+   "suspension": 0.5,
+   "name": "Kerb 20",
+   "default_colour": "teal",
+   "rider_eye": [
+    0.05,
+    1.55,
+    0.0
+   ],
+   "seat": [
+    0.205,
+    0.685,
+    0.0
+   ],
+   "rider_hips": [
+    0.205,
+    0.795,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.353,
+     0.84,
+     0.3
+    ],
+    "right": [
+     -0.353,
+     0.84,
+     -0.3
+    ]
+   },
+   "feet": {
+    "left": [
+     0.21,
+     0.302,
+     0.13
+    ],
+    "right": [
+     -0.12,
+     0.302,
+     -0.13
+    ]
+   },
+   "torso_lean_deg": 14,
+   "mass": 11,
+   "top_speed": 11,
+   "accel_0_60": 20,
+   "sound": "cycle",
+   "crank": {
+    "x": 0.045,
+    "y": 0.302,
+    "r": 0.165,
+    "z": 0.13,
+    "ratio": 1.8
+   },
+   "sport": {
+    "brakes": 7,
+    "gear": 99,
+    "leanMax": 0.62,
+    "leanK": 9,
+    "cam": [
+     3.6,
+     1.75
+    ],
+    "a": 3.8,
+    "max": 15,
+    "grip": 7.5,
+    "hop": 4.4,
+    "wheel": 0.95,
+    "rough": 1
+   },
+   "driver_eye": [
+    0.05,
+    1.55,
+    0.0
+   ]
+  },
+  "pbike_city": {
+   "file": "pbike_city.glb",
+   "length": 1.7599999999999998,
+   "width": 0.62,
+   "width_mirrors": 0.994,
+   "height": 0.688,
+   "lamps": {
+    "head": [
+     [
+      -0.46,
+      0.927,
+      -0.0,
+      0.08,
+      0.06,
+      -1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 7268,
+     "draw_calls": 6
+    },
+    "lod1": {
+     "triangles": 1591,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 626,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 312236,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r",
+     "cranks",
+     "pedal_l",
+     "pedal_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 1.06,
+   "track": 0,
+   "wheel_radius": 0.35,
+   "front_axle_x": -0.59,
+   "rear_axle_x": 0.47,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.1,
+   "max_lean": 0.8,
+   "steer_lock": 45,
+   "turning_circle": 4,
+   "suspension": 0.5,
+   "name": "Linnet City",
+   "default_colour": "champagne",
+   "rider_eye": [
+    0.1,
+    1.64,
+    0.0
+   ],
+   "seat": [
+    0.245,
+    0.935,
+    0.0
+   ],
+   "rider_hips": [
+    0.245,
+    1.01,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.273,
+     0.927,
+     0.295
+    ],
+    "right": [
+     -0.273,
+     0.927,
+     -0.295
+    ]
+   },
+   "feet": {
+    "left": [
+     0.18,
+     0.297,
+     0.13
+    ],
+    "right": [
+     -0.16,
+     0.297,
+     -0.13
+    ]
+   },
+   "torso_lean_deg": 12,
+   "mass": 16,
+   "top_speed": 11,
+   "accel_0_60": 20,
+   "sound": "cycle",
+   "crank": {
+    "x": 0.01,
+    "y": 0.297,
+    "r": 0.17,
+    "z": 0.13,
+    "ratio": 2.4
+   },
+   "sport": {
+    "brakes": 7,
+    "gear": 99,
+    "leanMax": 0.62,
+    "leanK": 9,
+    "cam": [
+     3.6,
+     1.75
+    ],
+    "a": 2.6,
+    "max": 16,
+    "grip": 6.8
+   },
+   "driver_eye": [
+    0.1,
+    1.64,
+    0.0
+   ]
+  },
+  "sbike_dual": {
+   "file": "sbike_dual.glb",
+   "length": 1.3,
+   "width": 0.6,
+   "width_mirrors": 1.274,
+   "height": 0.673,
+   "lamps": {
+    "head": [
+     [
+      -0.509,
+      0.484,
+      0.04,
+      0.08,
+      0.06,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      0.662,
+      0.225,
+      0.002,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_l": [
+     [
+      0.541,
+      0.255,
+      0.129,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ],
+    "ind_r": [
+     [
+      0.541,
+      0.255,
+      -0.13,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 6230,
+     "draw_calls": 8
+    },
+    "lod1": {
+     "triangles": 1479,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 498,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 253448,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 1.02,
+   "track": 0,
+   "wheel_radius": 0.14,
+   "front_axle_x": -0.53,
+   "rear_axle_x": 0.49,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.09,
+   "max_lean": 0.8,
+   "steer_lock": 42,
+   "turning_circle": 4,
+   "suspension": 0.5,
+   "name": "Dynmo Twin 72",
+   "default_colour": "carblack",
+   "rider_eye": [
+    -0.035,
+    1.835,
+    0.0
+   ],
+   "seat": [
+    -0.035,
+    1.035,
+    0.0
+   ],
+   "rider_hips": [
+    0.07,
+    1.1,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.144,
+     1.199,
+     0.26
+    ],
+    "right": [
+     -0.144,
+     1.199,
+     -0.26
+    ]
+   },
+   "feet": {
+    "left": [
+     0.16,
+     0.255,
+     0.05
+    ],
+    "right": [
+     -0.11,
+     0.255,
+     -0.05
+    ]
+   },
+   "torso_lean_deg": 4,
+   "stand": 1,
+   "mass": 46,
+   "top_speed": 27,
+   "accel_0_60": 12,
+   "sound": "whirr",
+   "sport": {
+    "brakes": 7.5,
+    "leanMax": 0.5,
+    "leanK": 8,
+    "cam": [
+     3.5,
+     1.95
+    ],
+    "a": 11,
+    "max": 34,
+    "grip": 7.5,
+    "gear": 40,
+    "wheel": 0.45,
+    "hop": 1.6
+   },
+   "driver_eye": [
+    -0.035,
+    1.835,
+    0.0
+   ]
+  },
+  "sbike_slim": {
+   "file": "sbike_slim.glb",
+   "length": 1.134,
+   "width": 0.6,
+   "width_mirrors": 1.194,
+   "height": 0.513,
+   "lamps": {
+    "head": [
+     [
+      -0.265,
+      1.115,
+      -0.0,
+      0.08,
+      0.06,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      0.588,
+      0.184,
+      0.002,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 4408,
+     "draw_calls": 6
+    },
+    "lod1": {
+     "triangles": 1375,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 459,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 199392,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 0.91,
+   "track": 0,
+   "wheel_radius": 0.112,
+   "front_axle_x": -0.47,
+   "rear_axle_x": 0.44,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.09,
+   "max_lean": 0.8,
+   "steer_lock": 42,
+   "turning_circle": 4,
+   "suspension": 0.5,
+   "name": "Glide S1",
+   "default_colour": "carwhite",
+   "rider_eye": [
+    -0.025,
+    1.75,
+    0.0
+   ],
+   "seat": [
+    -0.025,
+    0.95,
+    0.0
+   ],
+   "rider_hips": [
+    0.08,
+    1.015,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.159,
+     1.119,
+     0.18
+    ],
+    "right": [
+     -0.159,
+     1.119,
+     -0.18
+    ]
+   },
+   "feet": {
+    "left": [
+     0.17,
+     0.17,
+     0.05
+    ],
+    "right": [
+     -0.1,
+     0.17,
+     -0.05
+    ]
+   },
+   "torso_lean_deg": 4,
+   "stand": 1,
+   "mass": 14,
+   "top_speed": 11,
+   "accel_0_60": 12,
+   "sound": "whirr",
+   "sport": {
+    "brakes": 7.5,
+    "leanMax": 0.5,
+    "leanK": 8,
+    "cam": [
+     3.5,
+     1.95
+    ],
+    "a": 4.2,
+    "max": 14,
+    "grip": 6.2,
+    "gear": 16
+   },
+   "driver_eye": [
+    -0.025,
+    1.75,
+    0.0
+   ]
+  },
+  "sbike_fat": {
+   "file": "sbike_fat.glb",
+   "length": 1.63,
+   "width": 0.6,
+   "width_mirrors": 1.284,
+   "height": 0.733,
+   "lamps": {
+    "head": [
+     [
+      -0.541,
+      0.61,
+      0.031,
+      0.08,
+      0.06,
+      -1.0
+     ]
+    ],
+    "brake": [
+     [
+      0.83,
+      0.321,
+      0.002,
+      0.08,
+      0.06,
+      1.0
+     ]
+    ]
+   },
+   "lods": {
+    "lod0": {
+     "triangles": 4866,
+     "draw_calls": 7
+    },
+    "lod1": {
+     "triangles": 1408,
+     "draw_calls": 3
+    },
+    "lod2": {
+     "triangles": 484,
+     "draw_calls": 2
+    }
+   },
+   "bytes": 219132,
+   "nodes": {
+    "joints": [
+     "body",
+     "bars",
+     "stand",
+     "wheel_f",
+     "wheel_r"
+    ]
+   },
+   "type": "bike",
+   "wheelbase": 1.22,
+   "track": 0,
+   "wheel_radius": 0.205,
+   "front_axle_x": -0.62,
+   "rear_axle_x": 0.6,
+   "stand_to_enter": [
+    0.1,
+    0,
+    0.7
+   ],
+   "exit_position": [
+    0.1,
+    0,
+    0.75
+   ],
+   "park_lean": 0.09,
+   "max_lean": 0.8,
+   "steer_lock": 42,
+   "turning_circle": 4,
+   "suspension": 0.5,
+   "name": "Boulder Fat 11",
+   "default_colour": "lime",
+   "rider_eye": [
+    -0.033,
+    1.85,
+    0.0
+   ],
+   "seat": [
+    -0.033,
+    1.05,
+    0.0
+   ],
+   "rider_hips": [
+    0.072,
+    1.115,
+    0.0
+   ],
+   "hands": {
+    "left": [
+     -0.148,
+     1.209,
+     0.29
+    ],
+    "right": [
+     -0.148,
+     1.209,
+     -0.29
+    ]
+   },
+   "feet": {
+    "left": [
+     0.162,
+     0.27,
+     0.05
+    ],
+    "right": [
+     -0.108,
+     0.27,
+     -0.05
+    ]
+   },
+   "torso_lean_deg": 4,
+   "stand": 1,
+   "mass": 38,
+   "top_speed": 17,
+   "accel_0_60": 12,
+   "sound": "whirr",
+   "sport": {
+    "brakes": 7.5,
+    "leanMax": 0.5,
+    "leanK": 8,
+    "cam": [
+     3.5,
+     1.95
+    ],
+    "a": 7,
+    "max": 22,
+    "grip": 7.2,
+    "gear": 26,
+    "hop": 1.6,
+    "rough": 1
+   },
+   "driver_eye": [
+    -0.033,
+    1.85,
+    0.0
+   ]
   }
  }
 }

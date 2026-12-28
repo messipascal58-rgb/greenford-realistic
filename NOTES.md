@@ -489,3 +489,41 @@ ONLINE k 6 = cart (n 4 = on the tram, not drawn); ride messages carry e = first 
 SIGNS  sheet cells: s_<name> is the sign, <name> the picture in the window.
 TESTS  space/t5/*.json (a climb, b capsule+landing, c d n q town, e jobs, m Moon, p spaceplane), ui2.mjs real touches, trip.json + ui3.mjs the whole spaceplane trip, mp5.mjs two players.
 
+
+28 Dec, replaces earlier text on cars:
+FIVE PERFORMANCE CARS AND THE STATION CAR PARK, 27 Dec. Apply: python3 cars/patch.py <site>, on site_base3 (after job/patch.py, before shops/pack.py). mksite.sh makes a fresh test site (site_c).
+
+CARS (all invented): car_wedge Torvane V12, car_hyper Merovar Longtail, car_coupe Kestane T6, car_lux Ardenhall Grand 4x4, car_track Skerry R.
+- src/five.py = the five designs; src/sk.py = the car builder with hooks (carve = real scoops and hips in the body, parts = wing, splitter, pipes for each level,
+  door_axis = doors that lift). The other src files are copies of r4/vehicles/src with small additions; r4 itself is untouched. bash mk.sh [wedge hyper coupe lux track] rebuilds out/*.glb
+  and out/manifest.json. bash sheet.sh wedge orange draws eight views (pics/s_wedge.jpg).
+- Same file format, joints, lamps and shared pictures as the other cars; no new pictures. Scissor doors work through a tilted joint, so vehicles.js needed no change except new colours.
+- info.sport in vehicles.json is copied onto the car by Drive.adopt: a (pull), max, brakes, grip (tyres: bends at speed), gear (m/s per gear, for the sound), cam [distance, height].
+  Any other vehicle can have one. Without it the old figures apply.
+- info.sound: v12, six, v8, v8soft, race4 = lines in drive.js enter(): [pitch, loudness, brightness, strength of the three tones, their pitch ratios]. ride.js engine() reads the last three if given.
+- driver_eye has an optional fourth value: how much lower the seated person sits than the camera, so no head comes through a low roof (self.js inSeat, jobs.js).
+- drive.js also: steps of at most 0.4 m in the wall test at speed; ground followed more closely above 25 m/s; running into the back of traffic leaves you at about its speed.
+- online.js: speeds up to 130 m/s and longer jumps between messages are now accepted as smooth movement.
+
+CAR PARK (tiles.json index.cars: spot, bays, rect, kiosk)
+- lot.py works out the ground (cuts the grass, adds tarmac, kerbs, bay lines, drops the kerb of Oldfield Lane North) into lot.json for squares 0_0 and -1_0. patch.py merges it.
+  It replaces the g, k, r and m lists of those two squares whole: if another patch changes them first, run lot.py on that newer tiles.json (path at its top).
+- carpark.js = fence, lamps, kiosk, barrier, signs: 2 draws, built on first approach. near() gives its walls to district.walls().
+- The cars are ordinary parked.json entries with a sixth value, the colour. Those keep their kind (no random swaps).
+- A bay fills again when you are over 90 m away, nobody is looking and nothing stands in it (roam.js putAway). The new car stands 10 cm along, because a car's name for friends comes from its place.
+- Menu 'Car park' comes from SPOTS in walk.js; the blue P on the small map from index.cars.
+
+TESTS (from gw/): bash cars/go.sh t2.json XX (get in each, flat out on the A40), t3 (pictures), t4 (walls, refill, steering), t7 (drive out to the A40), t8 (budgets), t9 (traffic hits), node cars/mpc.mjs (two players).
+
+MOTORBIKES, BICYCLES AND E-SCOOTERS, 28 Dec (all invented)
+- src/two.py (8 motorbikes, shared parts, out()) and src/pedal.py (4 bicycles, 3 scooters). Rebuild: cd src; python two.py [cruiser tourer super sport street adv cafe dirt road mtb bmx city dual slim fat]; then python3 ../manifest.py. Pictures: bash two.sh name kind:colour ...
+  Kinds: bike_* motorbikes, pbike_* bicycles, sbike_* scooters. The names must contain "bike": roam.js looks for that.
+- riding.js: bike() = one step of a ridden bike (lean, wheelie, light stoppie, hop, grass, pedals), board() renames the Drift button to Hop, Riders = people on traffic bikes.
+  sport in vehicles.json: leanMax, leanK, wheel (0..1), hop (m/s up), rough / road (grass), plus the car ones. Wheelie = Go with the thumb pulled back, or W + Q. Hop = Drift button / Space.
+- c.wh (front wheel up, radians), c.lift (whole bike up, so the back tyre stays on the road), c.air (hop) are drawn and sent to friends as part of y and g; c.y stays on the ground.
+- vehicles.json for bikes: rider_hips, hands, feet, torso_lean_deg, stand (rider stands), crank {x, y, r, z, ratio}. Joints cranks, pedal_l, pedal_r. bike.js puts feet on the pedals from the crank angle and lifts the head.
+- Sounds: sixth entry of a sound line = [beat, depth], the separate firing of big cylinders. ride.js roll() tyres and wind, pawl() freewheel, bell().
+- Car park: lot.py lays the bays; carpark.js the hoops, rail, shelter (no back wall on purpose: the camera must see through) and signs. index.cars has bikes, cycles, scoots.
+- roam.js: car park models are fetched only within 75 m, three at a time. bikeKind() puts a rider in traffic (one on phones, two on computers), only with models already here.
+Tests (site_4c, from gw/): bash cars/go.sh u2.json XX 480x600 (all fifteen, side on), u3 (tricks), u4 (easy driving, traffic rider), u6 (grass, police, first person), u8 (scooters), t8 (budgets). node cars/chk.js file checks a job file. node cars/mpc.mjs = two players.
+cap/patch.py: lean.pace() notices when a device saving battery holds the page at 30 a second, and puts the sharp picture back.
